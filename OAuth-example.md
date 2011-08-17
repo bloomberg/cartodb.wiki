@@ -32,7 +32,9 @@ To calculate the signature in ruby we would do this:
         )
       ).chomp.gsub(/\n/,'')
 
-The result is `o4hx4hWP6KtLyFwggnYB4yPK8xI=`
+The resulting signature is 
+
+    o4hx4hWP6KtLyFwggnYB4yPK8xI=
 
 The Authorization header then would be:
 
