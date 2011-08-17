@@ -20,7 +20,7 @@ The secret used to calculate the signature is:
 
     IBLCvPEefxbIiGZhGlakYV4eM8AbVSwsHxwEYpzx&22zBIek567fMDEebzfnSdGe8peMFVFqAreOENaDK
 
-Notice that the secret is `<consumer key>&<access token secret>`
+Notice that the secret is `<consumer secret>&<access token secret>`
 
 To calculate the signature in ruby we would do this:
 
