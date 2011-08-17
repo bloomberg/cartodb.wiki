@@ -1,7 +1,7 @@
 In this example we sign a resource request. Suppose we have the following Consumer and Access Token:
 
     Consumer:
-      Key:  fZeNGv5iYayvItgDYHUbot1Ukb5rVyX6QAg8GaY2
+      Key:    fZeNGv5iYayvItgDYHUbot1Ukb5rVyX6QAg8GaY2
       Secret: IBLCvPEefxbIiGZhGlakYV4eM8AbVSwsHxwEYpzx
   
     AccessToken:
