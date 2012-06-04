@@ -23,7 +23,8 @@ every class or method should be commented. Ok. every class or method which is no
  */
 function myFunction(a) {
 }
-````
+```
+
 ## misc
 
  - variable declaration:
