@@ -23,6 +23,9 @@ every class or method should be commented. Ok. every class or method which is no
  * @return {number} This returns something that has a description too long to
  *     fit in one line.
  */
+function method(foo) {
+  return 5;
+}
 ```
 
 ## misc
