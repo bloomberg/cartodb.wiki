@@ -38,3 +38,4 @@ var a = 'a'
 ```
 
 - we use semicolons (use jslint or similar to check)
+- closure or other minimization tools may be useful to detect other problems
