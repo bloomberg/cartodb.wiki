@@ -17,12 +17,12 @@ every class or method should be commented. Ok. every class or method which is no
 
 ```
 /**
- * this function executes whatevet
- * @param a blablablala
- * returns 0 if blwbla..
+ * Illustrates line wrapping for long param/return descriptions.
+ * @param {string} foo This is a param with a description too long to fit in
+ *     one line.
+ * @return {number} This returns something that has a description too long to
+ *     fit in one line.
  */
-function myFunction(a) {
-}
 ```
 
 ## misc
@@ -35,4 +35,3 @@ var a,
 ```
 
 - we use semicolons (use jslint or similar to check)
-
