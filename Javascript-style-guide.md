@@ -32,9 +32,9 @@ function method(foo) {
 
 - variable declaration:
 ```
-var a,
-    b, 
-    c;
+var a = 'a'
+  , b = null
+  , c;
 ```
 
 - we use semicolons (use jslint or similar to check)
