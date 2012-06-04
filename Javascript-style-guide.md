@@ -27,7 +27,7 @@ function myFunction(a) {
 
 ## misc
 
- - variable declaration:
+- variable declaration:
 ```
 var a,
     b, 
