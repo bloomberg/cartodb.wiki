@@ -10,6 +10,7 @@ this is the style guide for javascript in cartodb
  - function and method names are camelCase
  - private methods start with underscore
  - class names are CamelCase (capitalized)
+ - namespaces (short, descriptive and lowercase): cdb.core.MyClass
 
 ## comments
 
