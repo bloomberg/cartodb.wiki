@@ -10,7 +10,7 @@ We can determine the 7 most optimal breaks in a column of numerical data as foll
 SELECT CDB_HeadsTailsBins(array_agg(numeric_column), 7) FROM table_name
 -- Results in an ordered array like, {7824,23492,52696,233857,666089,1001709,1638094}
 -- Each break happens up to, and equal, to a number: 
--- (bin1 is less than or equal to 0, bin2 is less than or equal to 73, etc.)
+-- (bin1 is less than or equal to 7824, bin2 is less than or equal to 23492, etc.)
 ```
 
 #### Arguements
