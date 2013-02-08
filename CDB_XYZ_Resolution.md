@@ -6,7 +6,7 @@ Take a common tile with coordinates x=3, y=2, z=2,
 
 ![2/3/2](https://viz2.cartodb.com/tiles/quantile_breaks/2/3/2.png)
 
-To determine the resolution of these pixesl,
+To determine the resolution of these pixels,
 
 ```sql
 SELECT CDB_XYZ_Resolution(2)
