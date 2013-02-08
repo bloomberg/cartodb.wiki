@@ -11,7 +11,7 @@ CartoDB uses a number of custom [PLpgSQL](http://www.postgresql.org/docs/8.3/sta
 
 [CDB_RectangleGrid](CDB_RectangleGrid) - fill given extent with a rectangular coverage
 
-#### Tile functions
+##### Tile functions
 
 [CDB_XYZ_Extent](CDB_XYZ_Extent) - Find the extent of a tile by XYZ
 
