@@ -5,6 +5,10 @@ CartoDB uses a number of custom [PLpgSQL](http://www.postgresql.org/docs/8.3/sta
 
 ### Spatial functions
 
+[CDB_HexagonGrid](CDB_HexagonGrid) - create hexagonal grid from extent and size
+
+[CDB_MakeHexagon](CDB_MakeHexagon) - make a hexagon with given center and side
+
 ### Tile functions
 
 [CDB_XYZ_Extent](CDB_XYZ_Extent) - Find the extent of a tile by XYZ
