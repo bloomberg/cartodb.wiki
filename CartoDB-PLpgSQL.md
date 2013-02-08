@@ -3,7 +3,7 @@ INTRODUCTION
 
 CartoDB uses a number of custom [PLpgSQL](http://www.postgresql.org/docs/8.3/static/plpgsql.html) functions to perform a few magical things. Those functions are accessible to users on CartoDB as well, so we would like to document what they are and what they do here.
 
-### Spatial functions
+## Spatial functions
 
 [CDB_HexagonGrid](CDB_HexagonGrid) - create hexagonal grid from extent and size
 
@@ -17,4 +17,4 @@ CartoDB uses a number of custom [PLpgSQL](http://www.postgresql.org/docs/8.3/sta
 
 [CDB_XYZ_Resolution](CDB_XYZ_Resolution) - Find the pixel resolution of tiles
 
-### Statistical functions
+## Statistical functions
