@@ -11,11 +11,13 @@ CartoDB uses a number of custom [PLpgSQL](http://www.postgresql.org/docs/8.3/sta
 
 [CDB_RectangleGrid](CDB_RectangleGrid) - fill given extent with a rectangular coverage
 
-##### Tile pyramid based
+##### Tile based
 
 [CDB_XYZ_Extent](CDB_XYZ_Extent) - Find the extent of a tile by XYZ
 
 [CDB_XYZ_Resolution](CDB_XYZ_Resolution) - Find the pixel resolution of tiles
+
+[CDB_TransformToWebmercator](CDB_TransformToWebmercator) - Convert a geometry to valid webmercator
 
 ## Statistical functions
 
