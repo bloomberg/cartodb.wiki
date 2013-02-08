@@ -39,5 +39,5 @@ Which will look something like this,
 CDB_HexagonGrid(ext, side, origin)
 
 * **ext** geometry. Extent to fill. Only hexagons with center point falling inside the extent (or at the lower or leftmost edge) will be emitted. The returned hexagons will have the same SRID as this extent.
-* **side** float. Side measure for the hexagon. Maximum diameter will be 2 * side.
+* **side** float. Side measure for the hexagon. Maximum diameter will be 2 * side. Measure is in the same projection as **ext**
 * **origin** OPTIONAL geometry. Optional origin to allow for exact tiling. If omitted the origin will be 0,0. The parameter is checked for having the same SRID as the extent.
