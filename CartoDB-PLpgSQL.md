@@ -18,3 +18,5 @@ CartoDB uses a number of custom [PLpgSQL](http://www.postgresql.org/docs/8.3/sta
 [CDB_XYZ_Resolution](CDB_XYZ_Resolution) - Find the pixel resolution of tiles
 
 ## Statistical functions
+
+[CDB_JenksBins](CDB_JenksBins) - (PENDING) Find breaks in an array of numbers using Jenks method
