@@ -8,6 +8,7 @@ CartoDB uses a number of custom [PLpgSQL](http://www.postgresql.org/docs/8.3/sta
 ### Tile functions
 
 [CDB_XYZ_Extent](CDB_XYZ_Extent) - Find the extent of a tile by XYZ
+
 [CDB_XYZ_Resolution](CDB_XYZ_Resolution) - Find the pixel resolution of tiles
 
 ### Statistical functions
