@@ -32,7 +32,7 @@ SELECT CDB_HexagonGrid(
 
 Which will look something like this,
 
-![grid tile][http://i.imgur.com/4rZXGMb.png]
+![grid tile](http://i.imgur.com/4rZXGMb.png)
 
 #### Arguements
 
