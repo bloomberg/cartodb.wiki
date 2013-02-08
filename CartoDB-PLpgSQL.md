@@ -9,6 +9,8 @@ CartoDB uses a number of custom [PLpgSQL](http://www.postgresql.org/docs/8.3/sta
 
 [CDB_MakeHexagon](CDB_MakeHexagon) - make a hexagon with given center and side
 
+[CDB_RectangleGrid](CDB_RectangleGrid) - fill given extent with a rectangular coverage
+
 ### Tile functions
 
 [CDB_XYZ_Extent](CDB_XYZ_Extent) - Find the extent of a tile by XYZ
