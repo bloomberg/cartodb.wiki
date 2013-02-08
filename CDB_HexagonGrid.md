@@ -32,7 +32,7 @@ SELECT CDB_HexagonGrid(
 
 Which will look something like this,
 
-![grid tile](https://viz2.cartodb.com/tiles/normal_breaks/0/0/0.png?sql=SELECT%20CDB_HexagonGrid(ST_SetSRID(ST_Envelope(ST_Collect(ST_MakePoint(10000000,-10000000),ST_MakePoint(-10000000,10000000))),3857),1000000)%20the_geom_webmercator)
+![grid tile](http://bit.ly/Z0cjhT)
 
 #### Arguements
 
