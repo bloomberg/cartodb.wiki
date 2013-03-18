@@ -15,6 +15,6 @@ SELECT CDB_XYZ_Resolution(2)
 
 #### Arguements
 
-CDB_XYZ_Extent(z)
+CDB_XYZ_Resolution(z)
 
 * **z** integer
