@@ -4,5 +4,5 @@ List all the tables in your account. Requires admin privileges
 
 ```sql
 SELECT get_tables_list()
---- Returns a row for each table with a 
+--- Returns a row for each table with the table name
 ```
