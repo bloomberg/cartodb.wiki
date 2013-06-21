@@ -29,7 +29,7 @@ CartoDB uses a number of custom [PLpgSQL](http://www.postgresql.org/docs/8.3/sta
 
 ## System functions
 
-[get_tables_list](get_tables_list) - Get a list of all tables in your account
+[CDB_UserTables](CDB_UserTables) - Get a list of all tables in your account
 
 [CDB_ColumnNames](CDB_ColumnNames) - List all columns in a table
 
