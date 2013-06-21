@@ -21,8 +21,14 @@ CartoDB uses a number of custom [PLpgSQL](http://www.postgresql.org/docs/8.3/sta
 
 ## Statistical functions
 
-[CDB_JenksBins](CDB_JenksBins) - (PENDING) Find breaks in an array of numbers using Jenks method
+[CDB_JenksBins](CDB_JenksBins) - Find breaks in an array of numbers using Jenks method
 
-[CDB_HeadsTailsBins](CDB_HeadsTailsBins) - (PENDING) Find breaks in an array of numbers using Heads/Tails method
+[CDB_HeadsTailsBins](CDB_HeadsTailsBins) - Find breaks in an array of numbers using Heads/Tails method
 
-[CDB_QuantileBins](CDB_QuantileBins) - (PENDING) Find quantile breaks in an array of numbers
+[CDB_QuantileBins](CDB_QuantileBins) - Find quantile breaks in an array of numbers
+
+## System functions
+
+[get_tables_list](get_tables_list) - Get a list of all tables in your account
+
+[CDB_ColumnType](CDB_ColumnType) - List all columns in a table
