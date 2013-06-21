@@ -31,4 +31,6 @@ CartoDB uses a number of custom [PLpgSQL](http://www.postgresql.org/docs/8.3/sta
 
 [get_tables_list](get_tables_list) - Get a list of all tables in your account
 
-[CDB_ColumnType](CDB_ColumnType) - List all columns in a table
+[CDB_ColumnNames](CDB_ColumnNames) - List all columns in a table
+
+[CDB_ColumnType](CDB_ColumnType) - Get column type 
