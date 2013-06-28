@@ -23,3 +23,15 @@ Lets document the issues faced while installing CartoDB. These may not necessari
      rvm install 1.9.2 --with-openssl-dir=$rvm_path/usr
 
 **_thanks to Jonas Wagner_** (http://29a.ch/2011/10/28/rvm-on-ubuntu-11-10)
+
+**2) Can only import one file, have to restart resque to import another**
+
+**No Error Message, the import job just doesn't start**
+
+**OS:** Ubuntu 11.10 32 bit
+
+**Solution :**
+
+Install and run [pgbouncer](http://wiki.postgresql.org/wiki/PgBouncer) and modify `config/database.yml` to connect using pgbouncer's port.
+
+https://github.com/CartoDB/cartodb20/issues/51
