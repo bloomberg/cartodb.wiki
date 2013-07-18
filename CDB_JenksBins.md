@@ -13,7 +13,7 @@ SELECT CDB_JenksBins(array_agg(numeric_column), 7) FROM table_name
 -- (bin1 is less than or equal to 0, bin2 is less than or equal to 73, etc.)
 ```
 
-#### Arguements
+#### Arguments
 
 CDB_JenksBins(in_array, breaks, invert)
 
