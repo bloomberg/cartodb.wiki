@@ -10,7 +10,7 @@ The fields are:
 
 The triggers are (can change in the future):
 
- - cache_checkpoint before modifying statement invalidates varnish (wrong to be before?)
+ - DEPRECATED: cache_checkpoint before modifying statement invalidates varnish (wrong to be before?). I dont think we need this as the trigger will be fired from cdb_tablemetadata.
  - track_updates after modifying statement updates cdb_tablemetadata
  - test_quota before changing statement to forbid if overquota
  - test_quota_per_row before changing row to forbod if overquota (checked on a probabilistic basis)
