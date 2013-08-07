@@ -2,8 +2,8 @@ This document described the potential functionality to add to allow more fine co
 
 ## Functionality to add:
 * There is no need to make all tables public in order to publish a visualization. Tables stay public or private. Change the text when you are going to change it
-* Public table: Anyone can query and download this data
-* Private table: Only you can query and download this data
+* * Public table: Anyone can query and download this data
+* * Private table: Only you can query and download this data
 
 * Visualization will be possible to make them public or restrict access: A dialog will appear when sharing a visualization that says:
 Who can view this visualization?
