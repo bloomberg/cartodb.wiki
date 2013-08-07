@@ -1,8 +1,10 @@
 This document described the potential functionality to add to allow more fine control over access to tables and visualizations on CartoDB. First the functionality we think it should be possible to have on CartoDB and then a potential way of implementing it:
 
 ## Functionality to add:
-* There is no need to make all tables public in order to publish a visualization. Tables stay public or private. Change the text when you are going to change it
+* There is no need to make all tables public in order to publish a visualization. Tables stay public or private. Change the text when you are going to change it.
+
 * * Public table: Anyone can query and download this data
+* * Mappable table: Anyone can query and download this data
 * * Private table: Only you can query and download this data
 
 * Visualization will be possible to make them public or restrict access: A dialog will appear when sharing a visualization that says:
@@ -31,6 +33,5 @@ Who can view this visualization?
   -Someone who manage to get a visualization id (sf3ffj) can not get to see the map as it will not be allowed to get the vizjson definition unless they have the password.
   -
   
-
 
 
