@@ -1,11 +1,13 @@
 This document described the potential functionality to add to allow more fine control over access to tables and visualizations on CartoDB. First the functionality we think it should be possible to have on CartoDB and then a potential way of implementing it:
 
 ## Functionality to add:
-* There is no need to make all tables public in order to publish a visualization. Tables stay public or private. Change the text when you are going to change it.
+* There is no need to make all tables public in order to publish a visualization. Tables stay public or private. Change the text when you are going to change it. For a table you have the option to:
 
-* * Public table: Anyone can query and download this data
-* * Mappable table: Anyone can query and download this data
-* * Private table: Only you can query and download this data
+Choose access level:
+
+* * (Open, green) Data can be queried, download and visualized   _TABLE_OPEN_
+* * (Ony Vizz, yellow) Data can only be visualized on maps    _TABLE_ONLY_VIZZ_
+* * (Private, red) Data can only be accessed and used by authenticated users. _TABLE_PRIVATE_
 
 * Visualization will be possible to make them public or restrict access: A dialog will appear when sharing a visualization that says:
 Who can view this visualization?
@@ -31,7 +33,10 @@ Who can view this visualization?
 ## Security considerations:
 * The most important thing is that by decoupling the sql api user from the map user we can avoid people to download and query data.
   -Someone who manage to get a visualization id (sf3ffj) can not get to see the map as it will not be allowed to get the vizjson definition unless they have the password.
-  -
+
+* On the table when is _TABLE_OPEN_ then the table has granted SELECT to publicuser and mapuser
+* On the table when is _TABLE_ONLY_VIZZ_ then the table has granted SELECT to mapuser
+* On the table when is _PASSWORD_PROTECTED_ then only owner and superadmin have access.
+
+The tiler will connect always with mapuser unless is authenticated and then it connects to owner.
   
-
-
