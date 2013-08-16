@@ -5,10 +5,15 @@ The fields are:
  - cartodb_id, a numerical primary key of serial type
  - created_at, timestamp with timezone not null default now()
  - updated_at, timestamp with timezone not null default now()
- - the_geom, geometry, GiST indexed
- - the_geom_webmercator, geometry, GiST indexed
- - right now CartoDB accepts mixed geometry types on a table. But only these 3 types are accepted: POINT, MULTILINE, MULTIPOLYGON. 
- - Geometries on CartoDB have only 2 dimensions.
+ - the_geom, geometry, GiST indexed, constrained (see geometry constraints)
+ - the_geom_webmercator, geometry, GiST indexed, constrained (see geometry constraints)
+
+Geometry constraints:
+
+The values of "the_geom" and "the_geom_webmercator" must match these constraints:
+
+ - Only POINT, MULTILINE, MULTIPOLYGON types.
+ - Only 2 dimensions.
 
 The triggers are (can change in the future):
 
