@@ -5,10 +5,8 @@ The fields are:
  - cartodb_id, a numerical primary key of serial type
  - created_at, timestamp with timezone not null default now()
  - updated_at, timestamp with timezone not null default now()
- - the_geom, geometry, GiST indexed, constrained (see geometry constraints)
- - the_geom_webmercator, geometry, GiST indexed, constrained (see geometry constraints)
-
-Geometry constraints:
+ - the_geom, geometry, GiST indexed, constrained (see below)
+ - the_geom_webmercator, geometry, GiST indexed, constrained (see below)
 
 The values of "the_geom" and "the_geom_webmercator" must match these constraints:
 
