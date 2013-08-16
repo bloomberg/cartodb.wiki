@@ -1,15 +1,18 @@
-The CartoDB PostgreSQL extension is a module to load into each CartoDB user database to perform cartodb-specific security checks and event handling.
+The CartoDB PostgreSQL extension is a module to load into each CartoDB user database to perform cartodb-specific security and functionality checks.
 
-# Security checks
+# Checks
 
 No user other than the superuser should be allowed to change `statement_timeout` for the session (SET statement_timeout disallowed).
 
-# Events handling
+User tables need to match certain structure criteria (See [[CartoDB-user-table]]) so the extension should provide a mean to enforce such structure everytime an attempt to change structure is encountered. 
 
-CartoDB needs user tables to match certain structure criteria (See [[CartoDB-user-table]]) so the extension should provide a mean to enforce such structure everytime an attempt to change structure is encountered. The events we want some function to be called upon are:
+# Events
+
+The events we want some function to be called upon are:
 
 | event                      | arguments to handler function         | function duty               |
 |----------------------------|---------------------------------------|-----------------------------|
+| SET variable               | name of variable                      | forbid changing some vars   |
 | RENAME table               | old and new name + oid of the table   | flush cache                 |
 | ADD/DROP/ALTER column      | oid of the table                      | flush cache, cartodbfy      |
 | DISABLE/DROP constraint    | oid of the table                      | cartodbfy                   |
