@@ -15,7 +15,7 @@ The events we want some function to be called upon are:
 | SET variable               | name of variable                      | forbid changing some vars   |
 | RENAME table               | old and new name + oid of the table   | flush cache                 |
 | ADD/DROP/ALTER column      | oid of the table                      | flush cache, cartodbfy      |
-| DISABLE/DROP constraint    | oid of the table                      | cartodbfy                   |
+| DISABLE/DROP trigger       | oid of table, name of trigger         | cartodbfy or forbid         |
 | DROP table                 | oid of the table                      | flush cache and metadata    |
 | CREATE table               | oid of the table                      | cartodby                    |
 
