@@ -7,6 +7,8 @@ The fields are:
  - updated_at, timestamp with timezone not null default now()
  - the_geom, geometry, GiST indexed
  - the_geom_webmercator, geometry, GiST indexed
+ - right now CartoDB accepts mixed geometry types on a table. But only these 3 types are accepted: POINT, MULTILINE, MULTIPOLYGON. 
+ - Geometries on CartoDB have only 2 dimensions.
 
 The triggers are (can change in the future):
 
