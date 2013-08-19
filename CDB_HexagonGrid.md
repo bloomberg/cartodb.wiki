@@ -34,7 +34,7 @@ Which will look something like this,
 
 ![grid tile](http://i.imgur.com/4rZXGMb.png)
 
-#### Arguements
+#### Arguments
 
 CDB_HexagonGrid(ext, side, origin)
 
