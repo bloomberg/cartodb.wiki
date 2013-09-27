@@ -12,6 +12,7 @@ The values of "the_geom" and "the_geom_webmercator" must match these constraints
 
  - Only POINT, MULTILINE, MULTIPOLYGON types.
  - Only 2 dimensions.
+ - SRID=4326 for the_geom and SRID=3857 for the_geom_webmercator
 
 The triggers are (can change in the future):
 
