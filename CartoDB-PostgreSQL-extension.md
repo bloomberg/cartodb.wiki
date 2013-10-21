@@ -10,14 +10,16 @@ User tables need to match certain structure criteria (See [[CartoDB-user-table]]
 
 The events we want some function to be called upon are:
 
-| event                      | arguments to handler function         | function duty               |
-|----------------------------|---------------------------------------|-----------------------------|
-| SET variable               | name of variable                      | forbid changing some vars   |
-| RENAME table               | old and new name + oid of the table   | flush cache                 |
-| ADD/DROP/ALTER column      | oid of the table                      | flush cache, cartodbfy      |
-| DISABLE/DROP trigger       | oid of table, name of trigger         | cartodbfy or forbid         |
-| DROP table                 | oid of the table                      | flush cache and metadata    |
-| CREATE table               | oid of the table                      | cartodby                    |
+| event                      | arguments to handler function         | function duty               | OK* |
+|----------------------------|---------------------------------------|-----------------------------|-----|
+| SET variable               | name of variable                      | forbid changing some vars   |     |
+| RENAME table               | old and new name + oid of the table   | flush cache                 |     |
+| ADD/DROP/ALTER column      | oid of the table                      | flush cache, cartodbfy      |     |
+| DISABLE/DROP trigger       | oid of table, name of trigger         | cartodbfy or forbid         |     |
+| DROP table                 | oid of the table                      | flush cache and metadata    |     |
+| CREATE table               | oid of the table                      | cartodby                    |  Y  |
+
+* event available by installing https://bitbucket.org/malloclabs/pg_schema_triggers/overview 
 
 At this stage we don't need more than this, but the number of events and the number of arguments passed to the handler function may expand in the future, so the extension should be written in a way to easily allow that.
 
