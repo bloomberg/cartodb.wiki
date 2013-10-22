@@ -16,7 +16,7 @@ The events we want some function to be called upon are:
 | RENAME table               | old and new name + oid of the table   | flush cache                 |     |
 | ADD/DROP/ALTER column      | oid of the table                      | flush cache, cartodbfy      |  Y  |
 | DISABLE/DROP trigger       | oid of table, name of trigger         | cartodbfy or forbid         |     |
-| DROP table                 | oid of the table                      | flush cache and metadata    |     |
+| DROP table                 | oid of the table                      | flush cache and metadata    |  Y  |
 | CREATE table               | oid of the table                      | cartodby                    |  Y  |
 
 * event available by installing https://bitbucket.org/malloclabs/pg_schema_triggers/overview 
