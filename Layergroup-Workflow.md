@@ -48,9 +48,9 @@ NOTE: the image is a fireworks png.
 
 With the ``last_updated`` and a ``hash(SQL + CartoCSS)`` a ``layergroup_id`` is generated:
 
-    ```
-    { layergroup_id: 8d6096d7ee7352bbae40074ca8dee352:12345678}
-    ```
+```
+{ layergroup_id: 8d6096d7ee7352bbae40074ca8dee352:12345678}
+```
 
 first part ``8d6096d7ee7352bbae40074ca8dee352`` is the hash, second part, after the ':' is the
     ``last_update`
@@ -63,9 +63,9 @@ used currently but useful for debugging pourposes)
 4.- ``client 1`` builds the tiles url using the CDN url provided in vizjson or by the user. If there
 is no CDN url, default CDN url is used (https://github.com/CartoDB/cartodb.js/blob/develop/src/cartodb.js#L18). If ``no_cdn`` option is used with cartodb.js the url generated is direct to the tiler like:
 
-    ```
-    http://user.cartodb.com/tiles/layergroup/:z/:x/:y.png
-    ```
+```
+http://user.cartodb.com/tiles/layergroup/:z/:x/:y.png
+```
 
 and request the urls. There is a cache miss since the tiles are **not** cached:
         - browser cache
@@ -77,15 +77,15 @@ now), calls ``mapnik`` with some XML (generated from SQL and CartoCSS in the lay
 
 important things:
 
-    - ``windshaft`` set headers to cache the tile forever, there are the interesting headers:
+ - ``windshaft`` set headers to cache the tile forever, there are the interesting headers:
 
     ```
     Cache-Control: public,max-age=31536000
     Last-Modified: Thu, 01 Jan 1970 00:00:00 GMT
     ```
 
-    - the tile is cached in ``Varnish`` and the ``CDN``
-    - important note: between ``CDN`` and ``varnish`` there is a nginx proxy (doc link needed) to route request from
+ - the tile is cached in ``Varnish`` and the ``CDN``
+ - important note: between ``CDN`` and ``varnish`` there is a nginx proxy (doc link needed) to route request from
       CDN to the correct user server
 
 6.- ``client 2`` request the layergroup (see 1)
