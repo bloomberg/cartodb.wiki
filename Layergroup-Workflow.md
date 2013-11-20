@@ -1,4 +1,3 @@
-
 # Layergroup workflow
 
 this document explains how CartoDB tiles are served using ``Multilayer API`` (also called layergroup
@@ -48,9 +47,11 @@ NOTE: the image is a fireworks png.
     2. what is the last time (``last_updated``) those tables where modified
 
     With the ``last_updated`` and a ``hash(SQL + CartoCSS)`` a ``layergroup_id`` is generated:
+
     ```
     { layergroup_id: 8d6096d7ee7352bbae40074ca8dee352:12345678}
     ```
+
     first part ``8d6096d7ee7352bbae40074ca8dee352`` is the hash, second part, after the ':' is the
     ``last_update`
 
@@ -76,10 +77,12 @@ now), calls ``mapnik`` with some XML (generated from SQL and CartoCSS in the lay
     important things:
 
     - ``windshaft`` set headers to cache the tile forever, there are the interesting headers:
+
     ```
     Cache-Control: public,max-age=31536000
     Last-Modified: Thu, 01 Jan 1970 00:00:00 GMT
     ```
+
     - the tile is cached in ``Varnish`` and the ``CDN``
     - important note: between ``CDN`` and ``varnish`` there is a nginx proxy to route request from
       CDN to the correct user server
