@@ -44,8 +44,8 @@ NOTE: the image is a fireworks png.
 
 2.- ``windshaft`` reads the json document and goes to the ``SQL API`` to get two things:
 
-    1. which tables are involved in the queries inside layergroup document
-    2. what is the last time (``last_updated``) those tables where modified
+  1. which tables are involved in the queries inside layergroup document
+  2. what is the last time (``last_updated``) those tables where modified
 
 With the ``last_updated`` and a ``hash(SQL + CartoCSS)`` a ``layergroup_id`` is generated:
 
