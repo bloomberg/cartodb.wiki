@@ -46,16 +46,16 @@ NOTE: the image is a fireworks png.
     1. which tables are involved in the queries inside layergroup document
     2. what is the last time (``last_updated``) those tables where modified
 
-    With the ``last_updated`` and a ``hash(SQL + CartoCSS)`` a ``layergroup_id`` is generated:
+With the ``last_updated`` and a ``hash(SQL + CartoCSS)`` a ``layergroup_id`` is generated:
 
     ```
     { layergroup_id: 8d6096d7ee7352bbae40074ca8dee352:12345678}
     ```
 
-    first part ``8d6096d7ee7352bbae40074ca8dee352`` is the hash, second part, after the ':' is the
+first part ``8d6096d7ee7352bbae40074ca8dee352`` is the hash, second part, after the ':' is the
     ``last_update`
 
-    NOTE: explain here internal tiler stuff
+NOTE: explain here internal tiler stuff
 
 3.- ``windshaft`` returns a json with what we call ``layergroup_id`` and the ``last_updated`` (not
 used currently but useful for debugging pourposes)
@@ -67,14 +67,15 @@ is no CDN url, default CDN url is used (https://github.com/CartoDB/cartodb.js/bl
     http://user.cartodb.com/tiles/layergroup/:z/:x/:y.png
     ```
 
-    and request the urls. There is a cache miss since the tiles are **not** cached:
+and request the urls. There is a cache miss since the tiles are **not** cached:
         - browser cache
         - ``CDN``
         - ``varnish``
 
 5.- ``windshaft`` fetch the data for that layergroup using the ``layergroup_id`` (from ``redis`` right
 now), calls ``mapnik`` with some XML (generated from SQL and CartoCSS in the layergroup), ``mapnik`` fetch the data from postgres and returns the png and ``windshaft`` serves the tile.
-    important things:
+
+important things:
 
     - ``windshaft`` set headers to cache the tile forever, there are the interesting headers:
 
@@ -84,7 +85,7 @@ now), calls ``mapnik`` with some XML (generated from SQL and CartoCSS in the lay
     ```
 
     - the tile is cached in ``Varnish`` and the ``CDN``
-    - important note: between ``CDN`` and ``varnish`` there is a nginx proxy to route request from
+    - important note: between ``CDN`` and ``varnish`` there is a nginx proxy (doc link needed) to route request from
       CDN to the correct user server
 
 6.- ``client 2`` request the layergroup (see 1)
