@@ -56,7 +56,8 @@ With the ``last_updated`` and a ``hash(SQL + CartoCSS)`` a ``layergroup_id`` is 
 first part ``8d6096d7ee7352bbae40074ca8dee352`` is the hash, second part, after the ':' is the
     ``last_update`
 
-NOTE1: actually windshaft shoudl request ``SQL API`` though ``varnish`` but is disabled due a bug. 
+NOTE1: actually windshaft shoudl request ``SQL API`` though ``varnish`` but is disabled due a [bug](https://github.com/CartoDB/cartodb/issues/296).
+
 NOTE: link here internal tiler stuff
 
 3.- ``windshaft`` returns a json with what we call ``layergroup_id`` and the ``last_updated`` (not
