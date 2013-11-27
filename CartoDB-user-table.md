@@ -14,9 +14,8 @@ The values of "the_geom" and "the_geom_webmercator" must match these constraints
  - Only 2 dimensions ? Maybe UNCONSTRAINED
  - SRID=4326 for the_geom and SRID=3857 for the_geom_webmercator
 
-The triggers are (can change in the future):
+The triggers are:
 
- - [DEPRECATED](https://groups.google.com/forum/#!topic/cartodb-devel/JUl6a7DX36U): cache_checkpoint before modifying statement invalidates varnish (wrong to be before?). I dont think we need this as the trigger will be fired from cdb_tablemetadata.
  - track_updates after modifying statement updates cdb_tablemetadata
  - test_quota before changing statement to forbid if overquota
  - test_quota_per_row before changing row to forbod if overquota (checked on a probabilistic basis)
