@@ -12,8 +12,7 @@ Versions are tagged with 3 numbers (X.Y.Z).
 First number (X) will only change when mayor changes on the software occur. Second number (Y) indicates versions where we incorporate new features or big improvements. The last number (Z) is only being used for versions that only fix bugs and add small improvements related to the actual version.
 
 ## Release day
-The day before the release, the release master has to start merging all the branches involved on the targeted release. During this day, people can still work on their tickets but all will have to be fixed before the end of the day. During the morning of the release day, smoke tests have to be passed (Google doc used for this will be named with the date of the release). If all works well, the new version is deployed ASAP and referenced [here](https://github.com/CartoDB/cartodb/releases) correctly. If a version is not ready to be deployed before 6PM, this will be done the following day early in the morning.
+The day before the release, the release master has to start merging all the branches involved on the targeted release. During this day, people can still work on their tickets but all will have to be fixed before the end of the day. During the morning of the release day, smoke tests have to be passed (Google doc used for this will be named with the date of the release). If all works well, the new version is deployed ASAP and referenced in the [releases list](https://github.com/CartoDB/cartodb/releases) correctly. If a version is not ready to be deployed before 6PM, this will be done the following day early in the morning.
 
 **Release master?**  
 The release master is the responsible of merging all the code prior to the release, preparing the Google doc for the smoke testing and tagging the version once it has been deployed.
-
