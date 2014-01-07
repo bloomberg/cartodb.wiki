@@ -1,3 +1,4 @@
+
 ### Development pace
 We target for a new version each two weeks which would include new features or big improvements (X.Y.0). One week after the release, we will release another version which would include fixes and small improvements related to the previously released version (X.Y.Z). This makes a release per week.
 
