@@ -1,0 +1,1 @@
+Page defining the structure of the new landing page dedicated to election maps where we explain the real-time capabilities and we publish some tutorials related with this
