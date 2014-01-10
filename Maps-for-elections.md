@@ -2,7 +2,7 @@ Page defining the structure of the new landing page dedicated to election maps w
 
 ## Past examples 
 
-Links and images of any election maps created on CartoDB in the past
+- [Senate Map NYT 2010](http://elections.nytimes.com/2010/results/senate)
 
 ## Description of real-time maps
 
@@ -16,11 +16,20 @@ I'm almost inclined to recommend that we have at least two templates here, one t
 
 Apart from the technology side, a thing that is very common in election maps is the possibility to compare the actual results with the latest elections. This could be done by showing two maps at the same time or creating an 'swipe to compare' map [like this](https://www.mapbox.com/blog/swipe-layers/).
 
-### Data model
+The most common way to visualize this data is by creating choropleth maps showing the distribution of winner parties or bubble maps which also can show the how big is the difference between the winner and the second one.
 
 ## Features
 
 Key features and a rundown of configurable parameters in our templates (things like, refresh rate, color scheme, etc.)
+
+## Data model
+* Candidate_X_name [string]
+* Candidate_X_votes [number]
+* Candidate_X_party [string]
+* Candidate_X_party_color [string]
+* Adm_region [geometry]
+* Adm_region_attribute(s) (imagine GDP, unemployment rate, etc...) [number]
+
 
 ## Documentation
 
