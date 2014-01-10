@@ -8,11 +8,15 @@ Links and images of any election maps created on CartoDB in the past
 
 Media coverage for elections is huge, and basically there are two different moments where people got interested about the results with different requirements; When the votes are being counted - where people wants to see how the results are appearing/changing- and after the results are official - where people is willing to spend some time analyzing the results.
 
-For the first of these moments, real-time maps are a must. We need maps that get refreshed each XX seconds/minutes to display the latest results. Another interesting thing to visualize during this is the changes on trends.
+For the first of these moments, real-time maps are a must. We need maps that get refreshed each XX seconds/minutes to display the latest results. Another interesting thing to visualize during the counting stage is the changes on trends.
 
 ## Templates
 
 I'm almost inclined to recommend that we have at least two templates here, one tile and one vector. The reason that the tile version could be sweet is that we could expose some of the CartoDB zoom based simplification methods while reducing the number of map views they have to worry about (real-time maps with any refresh could eat map-views if tile based...)
+
+Apart from the technology side, a thing that is very common in election maps is the possibility to compare the actual results with the latest elections. This could be done by showing two maps at the same time or creating an 'swipe to compare' map [like this](https://www.mapbox.com/blog/swipe-layers/).
+
+### Data model
 
 ## Features
 
