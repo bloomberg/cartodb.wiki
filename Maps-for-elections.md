@@ -25,7 +25,9 @@ Apart from the technology side, a thing that is very common in election maps is 
 
 The most common way to visualize this data is by creating choropleth maps showing the distribution of winner parties or bubble maps which also can show the how big is the difference between the winner and the second one (Size of lead).
 
-Another thing that is very common is a way to visualize the seats distribution for each political party
+Another thing that is very common is a way to visualize the seats distribution for each political party.
+
+Ideally for creating a new Election map, an user would only have to create tables with the specified model (we can generate some SHP with fake data to make easier for them to get started) and configure some easy options on a config file.
 
 
 ## Features
