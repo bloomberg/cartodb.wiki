@@ -6,7 +6,9 @@ Links and images of any election maps created on CartoDB in the past
 
 ## Description of real-time maps
 
-What is important about real-time maps?
+Media coverage for elections is huge, and basically there are two different moments where people got interested about the results with different requirements; When the votes are being counted - where people wants to see how the results are appearing/changing- and after the results are official - where people is willing to spend some time analyzing the results.
+
+For the first of these moments, real-time maps are a must. We need maps that get refreshed each XX seconds/minutes to display the latest results. Another interesting thing to visualize during this is the changes on trends.
 
 ## Templates
 
