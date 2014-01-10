@@ -4,10 +4,10 @@ Page defining the structure of the new landing page dedicated to election maps w
 
 - [Senate Map NYT 2010](http://elections.nytimes.com/2010/results/senate)  
 - [Presidential elections Map NYT 2012](http://elections.nytimes.com/2012/results/president)  
-Like the different visualizations specialy the Size of lead and the changes in results map
+Cool visualizations specialy the Size of lead and the changes in results map
 - [CNN Electoral Map] (http://edition.cnn.com/ELECTION/2012/ecalculator#?2008results)
 - [Elections 2012 Huffington Post](http://elections.huffingtonpost.com/2012/romney-vs-obama-electoral-map)  
-Like the splitting by state in the distribution bar
+Cool splitting by state in the distribution bar
 - [USA Today Elections Map](http://i.usatoday.net/news/graphics/elections-2012-app/index.html#map/president)
 
 
