@@ -18,6 +18,9 @@ Apart from the technology side, a thing that is very common in election maps is 
 
 The most common way to visualize this data is by creating choropleth maps showing the distribution of winner parties or bubble maps which also can show the how big is the difference between the winner and the second one.
 
+Another thing that is very common is a way to visualize the seats distribution for each political party
+
+
 ## Features
 
 Key features and a rundown of configurable parameters in our templates (things like, refresh rate, color scheme, etc.)
