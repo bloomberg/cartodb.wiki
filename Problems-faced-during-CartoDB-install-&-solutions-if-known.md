@@ -35,3 +35,14 @@ Lets document the issues faced while installing CartoDB. These may not necessari
 Install and run [pgbouncer](http://wiki.postgresql.org/wiki/PgBouncer) and modify `config/database.yml` to connect using pgbouncer's port.
 
 https://github.com/CartoDB/cartodb20/issues/51
+
+**3) After login in a local development environment, CartoDB dashboard doesn't finishes loading and throws 404s on files like mixpanel.js or user_stats.js**
+
+**Solution:**
+
+Try recreating cdb Javascript module:
+
+     /cartodb/lib/assets/javascripts/cdb$ npm install
+     /cartodb$ make update_cdb
+
+Also, disable AdBlock or similar javascript-blocking browser extensions as they might not like unbundled file names.
