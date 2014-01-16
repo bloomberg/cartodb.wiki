@@ -46,3 +46,18 @@ Try recreating cdb Javascript module:
      /cartodb$ make update_cdb
 
 Also, disable AdBlock or similar javascript-blocking browser extensions as they might not like unbundled file names.
+
+**4) Mapnik installation fails on Ubuntu 12.04**
+
+**Solution:**
+
+     # remove the cartodb ppa
+     sudo apt-add-repository --remove ppa:cartodb/mapnik
+     # install mapnik ppa
+     sudo add-apt-repository ppa:mapnik/nightly-2.1 
+     apt-get update
+     # install boost
+     sudo apt-get install libboost1.49-dev
+     # install mapnik
+     sudo apt-get install libmapnik-dev python-mapnik mapnik-utils
+**_thanks to tomay_** (https://gist.github.com/tomay/7779546/raw/5479e0be07e80b1cc5b4341c180d675afff5b427/cartodb+install+notes+12.04.md)
