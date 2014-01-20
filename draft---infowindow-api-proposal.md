@@ -13,3 +13,5 @@ Current infowindow API has done its work but many users are asking for more, thi
  - create infowindows form scratch (without need a viz.json)
  - manage layer order interaction properly
 
+# reference
+ - gmaps infowindow api: https://developers.google.com/maps/documentation/javascript/reference?hl=es#InfoWindow
