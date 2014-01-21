@@ -72,3 +72,4 @@ Also, disable AdBlock or similar javascript-blocking browser extensions as they 
      # disable auto-updating of varnish
      sudo apt-mark hold varnish
 
+**Note:** Remove the secrets file authentication from `/etc/default/varnish` (`DAEMON_OPTS` variable will contain it). try `telnet 127.0.0.1 8062` and it shouldn't say anything about authentication required.
