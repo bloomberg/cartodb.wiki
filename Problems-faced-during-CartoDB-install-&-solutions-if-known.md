@@ -62,7 +62,7 @@ Also, disable AdBlock or similar javascript-blocking browser extensions as they 
      sudo apt-get install libmapnik-dev python-mapnik mapnik-utils
 **_thanks to tomay_** (https://gist.github.com/tomay/7779546/raw/5479e0be07e80b1cc5b4341c180d675afff5b427/cartodb+install+notes+12.04.md)
 
-**5) How do I install Varnish 2.1?**
+**5) How do I install Varnish 2.1 under Ubuntu Precise?**
 
 **Solution:**
 
