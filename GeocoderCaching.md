@@ -24,10 +24,10 @@ For example imagine on the geocoder db has:
 
 ### Look for existing records
 
-WITH addresses(address) AS (
-  'Eloy Gonzalo 27,Madrid,Spain',
-  '148 Lafayette St. NY'
-),
-upsert AS (
-   INSERT INTO geocodes(address,used) VALUES(addresses.address,1)
-)
+`WITH addresses(address) AS (`
+  `'Eloy Gonzalo 27,Madrid,Spain',`
+  `'148 Lafayette St. NY'`
+`),`
+`upsert AS (`
+   `INSERT INTO geocodes(address,used) VALUES(addresses.address,1)`
+`)`
