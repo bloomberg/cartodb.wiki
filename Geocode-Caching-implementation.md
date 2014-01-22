@@ -14,7 +14,7 @@ We will have the following index:
 
 geocode_hash_idx on md5(geocode_string)
 
-CREATE INDEX geocode_md5_idx on geocodes md5(geocode_string)
+`CREATE INDEX geocode_md5_idx on geocodes_1 (md5(geocode_string))`
 
 ## Workflow
 
