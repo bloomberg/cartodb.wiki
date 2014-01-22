@@ -14,6 +14,8 @@ We will have the following index:
 
 geocode_hash_idx on md5(geocode_string)
 
+CREATE INDEX geocode_md5_idx on geocodes md5(geocode_string)
+
 ## Workflow
 
 The geocoding service, in Ruby right now, will do the next steps:
