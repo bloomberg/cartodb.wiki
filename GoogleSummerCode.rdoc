@@ -1,6 +1,6 @@
 = Google Summer of Code 2014 ideas page
 
-(1)  === PgRouting integration
+(1) === PgRouting integration
 * Potential Mentor:
 * Knowledge : PHP, CartoDB.js, SQL API, OpenLayers, PostGIS,PgRouting
 * Description: As of now CartoDB only supports ancillary data and overlay of shapefiles. This project adds the support for visualizing the route on the network between two points. The work will basically integrate PgRouting results and display on the map.
