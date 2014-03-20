@@ -10,7 +10,9 @@
 * Potential Mentor: strk[https://github.com/strk]
 * Knowledge :PHP, SQL API, Leaflets,PostGIS
 * Description: The current views module of CartoDB does not support clustering of the point data at a coarser zoom level, resulting in cluttering on the map. Implementing hierarchical clustering in the views module can make the display better and organized.
-* What you'll learn: Working with SQL API and clustering of spatial data together.
+Proposal : http://www.google-melange.com/gsoc/proposal/public/google/gsoc2014/mohitkharb/5698390809640960
+* What you'll learn: Working with SQL API and clustering of spatial data together. Sp-Gist index implementation on Postgres database.
+
 
 === (3)  PostGIS Raster integration
 * Potential Mentor:
