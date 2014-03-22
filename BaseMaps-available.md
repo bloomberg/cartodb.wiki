@@ -20,11 +20,11 @@ Here are a few base maps that can be used:
 
 **base-light-nolabels**
 
-![](http://1.api.cartocdn.com/base-light-nolabels/1/0/0.png) ![](http://1.api.cartocdn.com/base-light-nolabels/3/0/0.png)
+![](http://1.api.cartocdn.com/base-light-nolabels/1/0/0.png) ![](http://1.api.cartocdn.com/base-light-nolabels/3/4/2.png)
 
 **base-flatblue**
 
-![](http://1.api.cartocdn.com/base-flatblue/1/0/0.png) ![](http://1.api.cartocdn.com/base-flatblue/3/0/0.png)
+![](http://1.api.cartocdn.com/base-flatblue/1/0/0.png) ![](http://1.api.cartocdn.com/base-flatblue/3/4/2.png)
 
 **base-light**
 
