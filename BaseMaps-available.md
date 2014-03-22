@@ -16,7 +16,7 @@ Here are a few base maps that can be used:
 
 **base-dark**
 
-![](http://1.api.cartocdn.com/base-dark/1/0/0.png) ![](http://1.api.cartocdn.com/base-dark/3/3/3.png)
+![](http://1.api.cartocdn.com/base-dark/1/0/0.png) ![](http://1.api.cartocdn.com/base-dark/3/3/2.png)
 
 **base-light-nolabels**
 
