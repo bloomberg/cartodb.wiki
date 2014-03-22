@@ -10,6 +10,10 @@ And if you need them over SSL use:
 
 Here are a few base maps that can be used:
 
+**base-light-dark**
+
+![](http://1.api.cartocdn.com/base-light-dark/1/0/0.png) ![](http://1.api.cartocdn.com/base-light-dark/1/0/0.png)
+
 **base-light-nolabels**
 
 ![](http://1.api.cartocdn.com/base-light-nolabels/1/0/0.png) ![](http://1.api.cartocdn.com/base-light-nolabels/1/0/0.png)
