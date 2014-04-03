@@ -1,3 +1,10 @@
+---
+
+### This functionality is already available in the CartoDB Dashboard: 
+### [You have more info in this blog post](http://blog.cartodb.com/post/78555009263/new-privacy-features-for-visualizations).
+
+---
+
 This document described the potential functionality to add to allow more fine control over access to tables and visualizations on CartoDB. First the functionality we think it should be possible to have on CartoDB and then a potential way of implementing it:
 
 ## Functionality to add:
