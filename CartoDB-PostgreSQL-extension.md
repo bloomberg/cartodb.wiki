@@ -1,1 +1,1 @@
-Moved to https://github.com/strk/cartodb-postgresql/wiki
+Moved to https://github.com/CartoDB/cartodb-postgresql/wiki
