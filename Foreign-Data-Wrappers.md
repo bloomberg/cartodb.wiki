@@ -1,3 +1,15 @@
+## Privileges
+
+By default only the superuser can create servers, unless "USAGE" privilege
+is granted to someone else for the foreign data wrapper itself. Example:
+```
+ grant usage on foreign data wrapper postgres_fdw to '....'
+```
+
+Privileges may also be granted on individual foreign servers or finally to the individual foreign table.
+More here: http://www.postgresql.org/docs/9.3/static/sql-grant.html
+
+
 ## Example usage of the postgres_fdw Foreign Data Wrapper
 
 ```
