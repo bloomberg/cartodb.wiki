@@ -15,10 +15,22 @@ E-mail: mohitkharb at gmail dot com, mohit dot kumar at research dot iiit dot ac
 
 Phone : +91-9703840175
 
+***
+
 ### Weekly report 1:
-1. **What did you get done this week?**
-Read and understood in detail about the SP-Gist algorithm 
+**What I you got done this week?**
 
-2.**What do you plan on doing next week?**
+Read and understood in detail about the SP-Gist algorithm [https://www.pgcon.org/2011/schedule/attachments/197_pgcon-2011.pdf](https://www.pgcon.org/2011/schedule/attachments/197_pgcon-2011.pdf)
 
-3.**Are you blocked on anything?**
+working on the Sp-gist code as of now.
+
+**What do I plan on doing next week?**
+
+Complete the design and implementation for the algorithm and try out some test cases.
+
+**Am I blocked on anything?**
+
+Nothing as of now.
+
+***
+
