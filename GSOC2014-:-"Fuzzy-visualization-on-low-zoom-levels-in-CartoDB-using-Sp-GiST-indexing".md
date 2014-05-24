@@ -14,3 +14,9 @@ Availabilty : 12 pm - 8pm , 11pm-2am IST
 E-mail: mohitkharb at gmail dot com, mohit dot kumar at research dot iiit dot ac dot in
 
 Phone : +91-9703840175
+
+### Weekly report 1:
+1. **What did you get done this week?**
+Read and understood in detail about the SP-Gist algorithm 
+1.**What do you plan on doing next week?**
+1.**Are you blocked on anything?**
