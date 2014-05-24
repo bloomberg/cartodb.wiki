@@ -18,5 +18,7 @@ Phone : +91-9703840175
 ### Weekly report 1:
 1. **What did you get done this week?**
 Read and understood in detail about the SP-Gist algorithm 
-1.**What do you plan on doing next week?**
-1.**Are you blocked on anything?**
+
+2.**What do you plan on doing next week?**
+
+3.**Are you blocked on anything?**
