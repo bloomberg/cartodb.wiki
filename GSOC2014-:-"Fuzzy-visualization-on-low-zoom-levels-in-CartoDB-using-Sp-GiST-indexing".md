@@ -17,7 +17,7 @@ Phone : +91-9703840175
 
 ***
 
-### Weekly report 1:
+### First Weekly report : 19 -25th may 
 **What I you got done this week?**
 
 Read and understood in detail about the SP-Gist algorithm [https://www.pgcon.org/2011/schedule/attachments/197_pgcon-2011.pdf](https://www.pgcon.org/2011/schedule/attachments/197_pgcon-2011.pdf)
@@ -34,3 +34,20 @@ Nothing as of now.
 
 ***
 
+### Second Weekly report: 26th May - 1st June
+**What I you got done this week?**
+
+Implemented the Sp-gist algorithm on a small postgres database.
+The code was taken form the spgist [homepage](https://www.cs.purdue.edu/spgist/) and needs to be modified as per our needs of cartoDB.
+The code is not modified yet and so not updated on the repository due to copyright issues.
+Will modify the code this week and will update the repository.
+
+**What do I plan on doing next week?**
+
+Modify the code for sp-gist to inculcate another integer field for various levels of clustering based on zoom levels.
+
+**Am I blocked on anything?**
+
+I had some issues with the Sp-gist indexing implementation, but were sorted out in discussions with sp-gist developers.
+
+***
