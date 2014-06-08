@@ -18,7 +18,7 @@ Phone : +91-9703840175
 ***
 
 ### First Weekly report : 19 -25th may 
-**What I you got done this week?**
+**What I got done this week?**
 
 Read and understood in detail about the SP-Gist algorithm [https://www.pgcon.org/2011/schedule/attachments/197_pgcon-2011.pdf](https://www.pgcon.org/2011/schedule/attachments/197_pgcon-2011.pdf)
 
