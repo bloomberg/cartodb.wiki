@@ -52,7 +52,7 @@ I had some issues with the Sp-gist indexing implementation, but were sorted out 
 
 ***
 
-### Third Weekly report: 26th May - 1st June
+### Third Weekly report: 2nd June - 8th June
 **What I got done this week?**
 
 Used the postgress implementation of Sp-Gist Indexing and working on writing a postGIS connector to it.
