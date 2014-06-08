@@ -35,7 +35,7 @@ Nothing as of now.
 ***
 
 ### Second Weekly report: 26th May - 1st June
-**What I you got done this week?**
+**What I got done this week?**
 
 Implemented the Sp-gist algorithm on a small postgres database.
 The code was taken form the spgist [homepage](https://www.cs.purdue.edu/spgist/) and needs to be modified as per our needs of cartoDB.
@@ -49,5 +49,21 @@ Modify the code for sp-gist to inculcate another integer field for various level
 **Am I blocked on anything?**
 
 I had some issues with the Sp-gist indexing implementation, but were sorted out in discussions with sp-gist developers.
+
+***
+
+### Third Weekly report: 26th May - 1st June
+**What I got done this week?**
+
+Used the postgress implementation of Sp-Gist Indexing and working on writing a postGIS connector to it.
+
+
+**What do I plan on doing next week?**
+
+Finish implementing the postGIS connector to the sp-gist code in postgresql. If time permits work on including the zoom values in the index.
+
+**Am I blocked on anything?**
+
+Nothing as of now. Had a discussion with strk and Oleg on postGIS mailing list regarding the implementation of the sp-gist indexing in postgresql .
 
 ***
