@@ -1,6 +1,6 @@
 ## SQL API
 
-```js
+```bash
 https://{username}.cartodb.com/api/v2/sql?q={sql}&format={response type}
 ```
 
