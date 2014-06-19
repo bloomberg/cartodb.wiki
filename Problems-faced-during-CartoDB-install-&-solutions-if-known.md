@@ -73,3 +73,43 @@ Also, disable AdBlock or similar javascript-blocking browser extensions as they 
      sudo apt-mark hold varnish
 
 **Note:** Remove the secrets file authentication from `/etc/default/varnish` (`DAEMON_OPTS` variable will contain it). try `telnet 127.0.0.1 8062` and it shouldn't say anything about authentication required.
+
+**6) I want to install Ruby without RVM, how do I do it?**
+
+**Solution:**
+
+First, install yaml
+
+```
+cd /usr/local/src
+wget http://pyyaml.org/download/libyaml/yaml-0.1.4.tar.gz
+tar xzvf yaml-0.1.4.tar.gz
+cd yaml-0.1.4
+./configure --prefix=/usr/local
+make
+make install
+```
+
+Then, download Ruby source code (https://www.ruby-lang.org/en/downloads/) and build it:
+```
+cd /usr/local/src/...
+./configure
+make
+sudo make install
+```
+
+Install Bundler:
+```
+gem install bundler
+```
+
+And prepare the environment by installing all required gems
+```
+bundle install
+```
+
+If while trying to run a Rails console you get an error mentioning not finding readline, install the following gem:
+```
+gem install rb-readline
+bundle update debugger
+```
