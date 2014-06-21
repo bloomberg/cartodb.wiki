@@ -67,3 +67,36 @@ Finish implementing the postGIS connector to the sp-gist code in postgresql. If 
 Nothing as of now. Had a discussion with strk and Oleg on postGIS mailing list regarding the implementation of the sp-gist indexing in postgresql .
 
 ***
+
+
+### Fourth Weekly report: 9th June - 15th June
+**What I got done this week?**
+
+Worked on writing the postGIS connector to the postgresql code.
+
+
+**What do I plan on doing next week?**
+
+Solve the current bugs in the code and finish the implementation.
+
+**Am I blocked on anything?**
+
+I had a lot of issues earlier. Solved some, still stuck with some. I will get access to Internet completely by tomorrow and can take the help from the community and Internet to move forward.
+
+***
+
+### Fifth Weekly report: 9th June - 15th June
+**What I got done this week?**
+
+Worked on writing the postGIS connector and wrote the code for creating basic index and geometry operations : picksplit and consistent.
+
+**What do I plan on doing next week?**
+
+Work on integrating the code with the postgis codebase and then writing and optimizing  more geometry operations.
+
+**Am I blocked on anything?**
+
+The code party is done but integration with the code base is still left
+
+***
+
