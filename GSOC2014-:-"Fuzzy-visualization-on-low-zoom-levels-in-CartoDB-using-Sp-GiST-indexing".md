@@ -85,7 +85,7 @@ I had a lot of issues earlier. Solved some, still stuck with some. I will get ac
 
 ***
 
-### Fifth Weekly report: 9th June - 15th June
+### Fifth Weekly report: 16th June - 21th June
 **What I got done this week?**
 
 Worked on writing the postGIS connector and wrote the code for creating basic index and geometry operations : picksplit and consistent.
