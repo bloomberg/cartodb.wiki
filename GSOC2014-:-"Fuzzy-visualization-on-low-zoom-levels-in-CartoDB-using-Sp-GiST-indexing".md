@@ -100,7 +100,7 @@ The code party is done but integration with the code base is still left
 
 ***
 
-### Sixth Weekly report: 16th June - 21th June
+### Sixth Weekly report: 23rd June - 29th June
 **What I got done this week?**
 
 Worked on making the sp-gist indexing work on a postGIS database.
