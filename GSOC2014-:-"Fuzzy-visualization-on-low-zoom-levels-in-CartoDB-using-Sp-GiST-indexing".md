@@ -134,31 +134,26 @@ Integrating geometry datatype is still becoming an issue, but I am working on it
 
 ### Updated timeline for the rest of the work after midterm review.
 
-    * July 7 - 13
-        
-*Work on integrating with CartoDB.
 
-* July 14 - 20
+*     July 7 - 13
+        Work on integrating the spgist indexing with CartoDB.
+        Work on integrating geometry dataype with spgist method.
+
+*     July 14 - 20
+        One more week to integrate with cartDB's API.
+        Work on geometry operations.
+
+*     July 21 - 27
         Testing and bug fixing.
 
- 
-
-  *   July 21 - 27
-        Work on a few more algorithms for clustering and display.
+*     July 28 - August 3
         Testing and bug fixing.
+        Buffer time.
 
- 
-
-    * July 28 - August 3
+*     August 4 - 10
         Clean the code, with comments in proper context.
+        Buffer time.
         Refine the documentation.
-        Buffer time.
-
- 
-
-    * August 4 - 10
-        Buffer time.
-        Testing and bug fixing.
 
 *     August 11 - 17
         Prepare the code for final submission.
