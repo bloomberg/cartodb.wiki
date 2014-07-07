@@ -114,3 +114,52 @@ Work on building the storage type for access method "sp-gist"
 Earlier was stuck on building the module but with the community discussions it was resolved. Now stuck on getting a proper storage type for the access method "spgist".
 
 ***
+
+
+### Seventh Weekly report: 30th June - 6th July
+**What I got done this week?**
+
+Implemented the basic indexing using the initial spgist on point datatype. Tried using geometry as the datatype but no success as of now.
+
+**What do I plan on doing next week?**
+
+Integrating the baisc indexing in the cartoDB's API. In parallel try to modify sp-gist to work with geometry datatype to inculcate more operators for more geometry operations, right now point data type do not support any operations.
+
+**Am I blocked on anything?**
+
+Integrating geometry datatype is still becoming an issue, but I am working on it with the support of strk and the community.getting a proper storage type for the access method "spgist".
+
+
+***
+
+### Updated timeline for the rest of the work after midterm review.
+
+    * July 7 - 13
+        
+*Work on integrating with CartoDB.
+
+* July 14 - 20
+        Testing and bug fixing.
+
+ 
+
+  *   July 21 - 27
+        Work on a few more algorithms for clustering and display.
+        Testing and bug fixing.
+
+ 
+
+    * July 28 - August 3
+        Clean the code, with comments in proper context.
+        Refine the documentation.
+        Buffer time.
+
+ 
+
+    * August 4 - 10
+        Buffer time.
+        Testing and bug fixing.
+
+*     August 11 - 17
+        Prepare the code for final submission.
+        Buffer time.
