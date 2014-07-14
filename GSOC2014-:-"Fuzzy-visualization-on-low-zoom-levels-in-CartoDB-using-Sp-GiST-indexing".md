@@ -158,3 +158,20 @@ Integrating geometry datatype is still becoming an issue, but I am working on it
 *     August 11 - 17
         Prepare the code for final submission.
         Buffer time.
+
+***
+
+### Eighth Weekly Report: 7th July - 13th July
+**What I got done this week?**
+
+Worked a bit with CartoDB's API to integrate the basic indexing.
+
+**What do I plan on doing next week?**
+
+Work on integrating geometry datatype with spgist method.
+
+**Am I blocked on anything?**
+
+Nothing in CartoDB's API. Still to work further with postgis spgist method.
+
+***
