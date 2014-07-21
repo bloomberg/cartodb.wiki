@@ -176,7 +176,7 @@ Nothing in CartoDB's API. Still to work further with postgis spgist method.
 
 ***
 
-### Eighth Weekly Report: 7th July - 13th July
+### Ningth Weekly Report: 14th July - 21th July
 **What I got done this week?**
 
 Tried to integrate geometry datatype with spgist indexing, not working as of now.
