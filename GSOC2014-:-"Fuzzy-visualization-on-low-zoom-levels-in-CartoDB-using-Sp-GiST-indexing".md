@@ -175,3 +175,18 @@ Work on integrating geometry datatype with spgist method.
 Nothing in CartoDB's API. Still to work further with postgis spgist method.
 
 ***
+
+### Eighth Weekly Report: 7th July - 13th July
+**What I got done this week?**
+
+Tried to integrate geometry datatype with spgist indexing, not working as of now.
+
+**What do I plan on doing next week?**
+
+Solve the issues coming now and make the indexing working.
+
+**Am I blocked on anything?**
+
+ Debugging postgis using valgrind.
+
+***
