@@ -1,8 +1,13 @@
 ### embedded iframe
 
-Core payload: html: 5.2 kb
- 
-Payload for initial mapview: ~1Mb, It may vary depending on the map complexity or if the map has baselayer or torque layer and map size.
+| component  | payload  |  notes |  
+|---|---|---|
+| **Core payload**  | 5.2 kb  | *only html*  | 
+| **Initial mapview (avg)**  | ~1Mb  | *It may vary depending on the map complexity or if the map has baselayer or torque layer and map size*  |  
+| **Initial mapview (mobile size)** |  ~150kb  |   |  
+| **Initial mapview (30" monitor)** |  ~1.2Mb  |   |
+
+Payload for i: ~1Mb, It may vary depending on the map complexity or if the map has baselayer or torque layer and map size.
 For a small map (mobile size): ~150kb of tiles
 For big map (30" monitor): ~1.2Mb of tiles 
 
