@@ -190,3 +190,35 @@ Solve the issues coming now and make the indexing working.
  Debugging postgis using valgrind.
 
 ***
+
+### Tenth Weekly Report: 21st July - 26th July
+**What I got done this week?**
+
+Debuging the code. Its taking way too much time than expected.
+
+**What do I plan on doing next week?**
+
+Solve the issues coming now and make the indexing working.
+
+**Am I blocked on anything?**
+
+ There was a communication mistake by myself on the mailing list that led to the delay in the work by 4 days. Now things are back on track.
+
+***
+
+### Eleventh Weekly Report: 27th July - 3rd August
+**What I got done this week?**
+
+Rewrote the support functions for sp-gist algorithm for geometry indexing. The code seems to work now.
+
+**What do I plan on doing next week?**
+
+Write the code for operator support fir sp-gist indexing and integrating it in carto db.
+
+**Am I blocked on anything?**
+
+ Was blocked on it from a couple of days but now all the issues are resolved by discussing on postgresql irc.
+
+I will update the repository in a couple of days  including a testcase, showing it working.
+
+***
