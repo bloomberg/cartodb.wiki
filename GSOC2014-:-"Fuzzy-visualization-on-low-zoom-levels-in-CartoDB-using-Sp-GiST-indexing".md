@@ -241,7 +241,7 @@ Repository updated
 ***
 
 
-### Thirteenth Weekly Report: th August - 10th August
+### Thirteenth Weekly Report: 11th August - 18th August
 **What I got done this week?**
 
 Wrote the point operator strategies for spgist.
