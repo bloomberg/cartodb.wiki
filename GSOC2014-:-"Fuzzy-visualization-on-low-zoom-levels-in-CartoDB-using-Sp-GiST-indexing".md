@@ -222,3 +222,38 @@ Write the code for operator support fir sp-gist indexing and integrating it in c
 I will update the repository in a couple of days  including a testcase, showing it working.
 
 ***
+
+### Twelfth Weekly Report: 4th August - 10th August
+**What I got done this week?**
+
+Wrote the point operator strategies for spgist.
+
+**What do I plan on doing next week?**
+
+Documentation and code cleaning.
+
+**Am I blocked on anything?**
+
+None, the indexing is still giving error when a geometry is passed as a parameter.
+
+Repository updated
+
+***
+
+
+### Thirteenth Weekly Report: th August - 10th August
+**What I got done this week?**
+
+Wrote the point operator strategies for spgist.
+
+**What do I plan on doing next week?**
+
+Bug fixing if they arise.
+
+**Am I blocked on anything?**
+
+No.
+
+Repository updated with the report.
+
+***
