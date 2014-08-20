@@ -249,6 +249,7 @@ Wrote the point operator strategies for spgist.
 **What do I plan on doing next week?**
 
 Bug fixing if they arise.
+Implementing it properly in CartoDB if time permits.
 
 **Am I blocked on anything?**
 
