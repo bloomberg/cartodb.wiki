@@ -1,4 +1,4 @@
-On [raster import](#importer-support),
+On [raster import](https://github.com/CartoDB/cartodb/wiki/PostGIS-Rasters-Support#importer-support),
 rasters need to be projected to webmercator first (srs=epsg:3857).
 Then they need to be scaled to the closest scale of the webmercator grid, preferring an higher scale over a lower scale.
 
