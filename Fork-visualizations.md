@@ -2,7 +2,7 @@
 
 Fork visualizations feature allows any user to import a visualization in their account, including all the metadata and data (tables), and keeping the relation with the original visualization. For the v1 there will be no option to merge back visualizations, but we should not discard this for the future.
 
-## technical implementation
+## Technical implementation
 
 - create a format for export/import visualizations: 
    - We evaluated OGC standard GeoPackage but it's pretty bloated and it's too big for our needs.
