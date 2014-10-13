@@ -1,6 +1,6 @@
-## intro 
+## Introduction
 
-fork visualizations feature allows any user to import a visualization in their account, including all the metadata and data (tables)
+Fork visualizations feature allows any user to import a visualization in their account, including all the metadata and data (tables), and keeping the relation with the original visualization. For the v1 there will be no option to merge back visualizations, but we should not discard this for the future.
 
 ## technical implementation
 
