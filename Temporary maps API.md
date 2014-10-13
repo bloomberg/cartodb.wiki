@@ -3,8 +3,8 @@
 Temporary maps API would allow to "given an url with data or provide the data + a visualization template generate a map".
 
 An example of this would be:
-1. A third party with Tb of information generates a CSV report
-2. They call this api and a embed url is returned
+1. A third party with Tb of information generates a CSV report  
+2. They call this api and a embed url is returned  
 3. They include that embed url with the map in their application
 
 ## Technical approach
