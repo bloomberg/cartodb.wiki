@@ -8,4 +8,4 @@ Welcome to the cartodb wiki!
 
 [CartoDB-PLpgSQL](https://github.com/CartoDB/cartodb20/wiki/CartoDB-PLpgSQL) - Public PLpgSQL functions written for CartoDB but available from user queries
 
-[FAQ]
+[[FAQ|FAQ]]
