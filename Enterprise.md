@@ -23,7 +23,6 @@ Your dashboard is accessible via your profile ID drop-down menu. Click “Accoun
 How you share tables and visualizations on Enterprise is up to you. Lock tables to prevent outside changes, or leave them open for team collaboration. To begin, select “options” from table view. From here you may duplicate your table for another team member to edit, merge with another team member’s dataset, or update your table share settings.
 
 
-
 ### Sharing a visualization
 
 To make a visualization that is shareable, click “VISUALIZE” and title your map. The visualization will show up on your team “visualizations” page. Once created, you will have the option to share it with others whenever and however you’d like.
@@ -65,3 +64,4 @@ At any time, you may change the storage availability for your team members by up
 To update or remove old users, click on “Manage Your Seats”. Here you will find all team members listed by username and their corresponding data quotas. Click a username to access more information about a particular user. On the admin view of a user page, you can select to increase or decrease a user’s data quota. Alternatively, you can delete a user account. Remember that doing so will remove the tables that this user created. 
 
 To follow along with how to set up an organization, add a team member, and manage users, check out our screencast. 
+https://dl.dropboxusercontent.com/u/1307405/CartoDB/trash/enterprise-flow.mp4
