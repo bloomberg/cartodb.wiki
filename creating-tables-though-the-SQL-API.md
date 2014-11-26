@@ -1,6 +1,6 @@
 # intro
 
-CartoDB has a [SQL API](http://docs.cartodb.com/cartodb-platform/sql-api.html) that allows you to execute arbitrary SQL queries so you can select, insert or remove  data from a table. You can also create/drop a table but there is a problem: the table is now shown in the CartoDB editor.
+CartoDB has a [SQL API](http://docs.cartodb.com/cartodb-platform/sql-api.html) that allows you to execute arbitrary SQL queries so you can select, insert or remove  data from a table. You can also create/drop a table but there is a problem: the table is not shown in the CartoDB editor.
 
 The reason is that CartoDB editor needs a special schema for the table, for example it needs to have a ``cartodb_id`` column among other ones.
 
