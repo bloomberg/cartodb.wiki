@@ -10,12 +10,12 @@ In order to simplify that we have created a method to register tables in the edi
 
 lets create a table using SQL API:
 
-```
+```sql
 create table test (whatever int);
 ```
 at this point you will not able to see table test in the editor
 
-```
+```sql
 select cdb_cartodbfytable('test');
 ```
 
@@ -23,7 +23,7 @@ Now if you go to your dashboard should appear (it takes some seconds to be avail
 
 For people using multiuser account you need to include your username in ``cdb_cartodbfytable`` call:
 
-```
+```sql
 select cdb_cartodbfytable('myuser', 'test');
 ```
 
@@ -32,8 +32,8 @@ select cdb_cartodbfytable('myuser', 'test');
 
 use the standard SQL query:
 
-```
-alter table test rename to test_renamed
+```sql
+alter table test rename to test_renamed;
 ```
 
 this will change the name you see in CartoDB editor. It takes some seconds to realize the table rename so for seconds you could see the old name.
