@@ -42,7 +42,7 @@ this will change the name you see in CartoDB editor. It takes some seconds to re
 
 use the standard SQL query:
 
-```
+```sql
 drop table test;
 ```
 
