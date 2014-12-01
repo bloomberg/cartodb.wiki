@@ -46,4 +46,4 @@ use the standard SQL query:
 drop table test;
 ```
 
-this will change the name you see in CartoDB editor. It takes some seconds to realize the table rename so for seconds you could see the old name.
+this drops the table from your CartoDB editor dashboard. It takes some seconds to realize the table is not there so for seconds you could see the old name.
