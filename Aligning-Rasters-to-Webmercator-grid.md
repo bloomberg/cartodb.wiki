@@ -69,3 +69,8 @@ done
 | 10 | 1.57533 | 0.4952 |
 | 11 | 6.44325 | 1.95802 |
 | 12 | 26.334 | 8.03935 |
+
+In conclusion:
+* this improves performance in the average case
+* there's a resolution loss
+* higher zooms must be prevented in the UI, because they can overload mapnik
