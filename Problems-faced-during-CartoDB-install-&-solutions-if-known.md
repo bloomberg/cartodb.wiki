@@ -113,3 +113,9 @@ If while trying to run a Rails console you get an error mentioning not finding r
 gem install rb-readline
 bundle update debugger
 ```
+
+7) * **After running ```grunt```I get this error**:
+
+> Errno::ENOENT on line ["33"] of /Users/username/.rvm/gems/ruby-1.9.3-p194/gems/compass-0.12.3/lib/compass/exec/global_options_parser.rb: No such file or directory - /Users/username/code/cartoDB/app/assets/stylesheets/tmp/common (
+
+**Solution**: update your CartoDB git submodules running: ```git submodule update --init```
