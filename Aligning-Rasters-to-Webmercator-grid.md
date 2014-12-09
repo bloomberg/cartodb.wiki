@@ -28,3 +28,44 @@ Now that the output scale has been computed, we use gdalwarp to downscale the ra
 
 The output raster should then have a pixel scale which is 0.01% lower than the one for zoom level = $pow2.
 The percentage of reduction could be reduced, or even omitted, after verifying that the scale does not become slightly higher than the target (on this reguard we could maybe allow the mapnik pgraster plugin to use a tolerance when looking for appropriate overviews, to avoid picking the higher resolution level for a small difference).
+
+
+## Important notes
+
+This is the formula proposed above:
+```
+out = z0 / (2^floor(log2(z0/in)))
+```
+where:
+ - `z0` is the webmercator grid size
+ - `in` is the pixel size in meters of the input raster 
+ - `out`  is the output pixel size in meters.
+
+The goal of the reprojection described above is to adjust the base raster and its overviews to well-known zoom levels for rendering, so less work is required scaling tiles.
+
+In experiments implementing this algorithm, the results obtained for request time at different zoom levels for http://www.naturalearthdata.com/downloads/10m-raster-data/10m-shaded-relief/ (large size):
+
+```
+for zoom in $(seq 0 12); do
+    for i in $(seq 1 40); do
+	url="http://development.localhost.lan:8282/api/v1/map/3e6d7e4df386debf1fd79042e16263dc:1418139427175.6401/$zoom/0/0.png"
+	curl -w "%{time_total}\n" -o /dev/null -s $url;
+    done | awk '{ sum += $1; n++ } END { if (n > 0) print sum / n; }';
+done
+```
+
+| Zoom level | Adjusting scale (s) | Vanilla (s) |
+| ---------- | --------------------:| ------------:|
+| 0 | 0.029 | 0.04385 |
+| 1 | 0.040775 | 0.053775 |
+| 2 | 0.0324 | 0.051875 |
+| 3 | 0.030675 | 0.052975 |
+| 4 | 0.027625 | 0.047375 |
+| 5 | 0.027 | 0.04535 |
+| 6 | 0.037475 | 0.031075 |
+| 7 | 0.035325 | 0.043375 |
+| 8| 0.109175 | 0.0431 |
+| 9 | 0.390525 | 0.136025 |
+| 10 | 1.57533 | 0.4952 |
+| 11 | 6.44325 | 1.95802 |
+| 12 | 26.334 | 8.03935 |
