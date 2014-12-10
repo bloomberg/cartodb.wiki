@@ -74,3 +74,7 @@ In conclusion:
 * this improves performance in the average case
 * there's a resolution loss
 * higher zooms must be prevented in the UI, because they can overload mapnik
+
+There's also something worth mentioning: [gdalwarp](http://www.gdal.org/gdalwarp.html) will also adjust the size of the raster if no output size is specified, to a value convenient for further transformations:
+> -et err_threshold:
+> error threshold for transformation approximation (in pixel units - defaults to 0.125).
