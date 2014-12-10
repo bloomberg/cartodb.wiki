@@ -71,9 +71,12 @@ done
 | 12 | 26.334 | 8.03935 |
 
 In conclusion:
-* this improves performance in the average case
-* there's a resolution loss
-* higher zooms must be prevented in the UI, because they can overload mapnik
+* This improves performance in the average case
+* There's a resolution loss as this is written
+* Higher zooms must be prevented in the UI, because they can overload mapnik
+* To prevent the resolution loss, there are two things to do:
+  * avoid chaining two calls to gdalwarp. Pixel size in the target ref system can be calculated using [gdaltransform](http://www.gdal.org/gdaltransform.html)
+  * use round or ceil instead of floor to adjust the power of 2 to be used in the adjust formula
 
 There's also something worth mentioning: [gdalwarp](http://www.gdal.org/gdalwarp.html) will also adjust the size of the raster if no output size is specified, to a value convenient for further transformations:
 > -et err_threshold:
