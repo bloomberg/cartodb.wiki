@@ -76,3 +76,4 @@ debdiff package-blabla.dsc package-blabla.1.dsc > another_debdiff.diff
 ## Links
 - https://wiki.debian.org/DebugPackage
 - https://wiki.debian.org/BuildingAPackage
+- http://trac.osgeo.org/gdal/wiki/BuildHints
