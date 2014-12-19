@@ -71,10 +71,45 @@ make # trigger the build
 otherwise check the README or INSTALL files.
 
 ## Configure the build
-TODO
+For our particular case:
+```
+./configure --without-ld-shared --disable-shared --enable-static --with-ogdi=no --enable-debug
+```
+A bit of an explanation:
+* `--without-ld-shared`, `--disable-shared` and `--enable-static` are required in order to produce a binary that does not depend on shared libraries (namely gdal itself). This was done so that we could use ogr2ogr from trunk (latest version, aka v2) whereas the rest depends on latest stable gdal lib () and coexist in the same machine with no conflicts.
+* `--with-ogdi=no` Disable OGDI optional support. I seem to remember it broke the build in original debian package.
+* `--enable-debug` Enable debugging symbols and disable compiler optimizations
+
+Bear in mind these options are very dependent on this particular package. They'll work here and on gdal but not with other packages.
+
+## Build the code
+```shell
+make
+```
+Make sure gcc is invoked with `-g` (add debugging information) and without `-O2` or `-O3` (optimizations disabled).
+
+## Install the binary
+This is only needed if you need the binary files in the standard path (for instance, if you need to reproduce a scenario that involves an external program calling your binary in the standard installation path).
+```
+sudo make install
+```
+
 
 ## Trace a live execution with gdb
-TODO
+```
+[ENVVAR=VALUE] gdb --args ogr2ogr2 [OPTIONAL_ARGS]
+```
+
+E.g:
+```
+OSM_USE_CUSTOM_INDEXING=NO PG_USE_COPY=YES PGCLIENTENCODING=ISO-8859-1 gdb --args /usr/bin/ogr2ogr2 -f PostgreSQL -oo AUTODETECT_TYPE=YES -oo QUOTED_FIELDS_AS_STRING=NO PG:"host=development.localhost.lan port=5432 user=development_cartodb_user_fe3b850a-01c0-48f9-8a26-a82f09e9b53f dbname=cartodb_dev_user_fe3b850a-01c0-48f9-8a26-a82f09e9b53f_db password=cb8162e697b1240341a798dcdb89037bd8ef9c57development_cartodb_user_fe3b850a-01c0-48f9-8a26-a82f09e9b53f"  -lco DIM=2 -lco PRECISION=NO /tmp/imports/20141209-15448-1963j25/imapdata_user.csv  -nln cdb_importer.importer_826ae8187fc011e4bf6b5e0004719e63 -nlt PROMOTE_TO_MULTI
+```
 
 ## Debug a coredump
+A core dump is an image of the process's memory at the time it crashed. You need to enable them in your system or otherwise they won't be generated. They are in general disabled in production.
+
+### Enable core dumps
+TODO
+
+### Open core file
 TODO
