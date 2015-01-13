@@ -13,8 +13,6 @@ But at some point we wanted to deploy new features present in gdal trunk but not
 
 Both packages are built and hosted in [launchpad](https://launchpad.net/~cartodb/+archive/ubuntu/gis)
 
-**Important:** these page needs to get polished. For the moment I'm just dumping my notes here.
-
 # Generating a new version of ogr2ogr2
 ## Setup source repo
 There's a [project in github](https://github.com/rafatower/gdal) in order to simplify the generation of new packages. My recommendation is to clone from the upstream repository (actually a mirror), then fetch the references from the helper repository:
