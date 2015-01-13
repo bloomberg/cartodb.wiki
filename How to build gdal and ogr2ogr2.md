@@ -91,8 +91,12 @@ $ dput ppa:cartodb/gis-testing ogr2ogr2_2.0.0+svn.28306-precise1ubuntu1_source.c
 ```
 
 ## Commit and push the changes
-**TODO**
-
+```
+$ git add gdal/debian/changelog
+$ git add ogr2ogr2_2.0.0+svn.${SVN_VERSION}.orig.tar.gz
+$ git commit -m "New version of ogr2ogr2 based on svn repo @${SVN_VERSION}"
+$ git push cartodb ogr2ogr2 upstream
+```
 
 # Debian packaging crash course
 ## Essential tools
