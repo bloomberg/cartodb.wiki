@@ -123,10 +123,12 @@ fakeroot debian/rules binary
 ```
 ## Patching
 ### Create a patch for the package
+First, setup everything, including `.quiltrc` file. See https://wiki.debian.org/UsingQuilt
 ```
 quilt push -a # ensure all patches are applied
-quilt new blah_blah
-quilt edit filename.c
+quilt new patch_name
+quilt add filename.c # the file you want to modify
+vim filename.c # make changes
 ```
 
 ### Update changelog
@@ -146,14 +148,10 @@ the `nostrip` means keep the debugging symbols. Stripping is the process of remo
 
 These options are pretty dependent on the source package.
 
-### Make the patch (?)
+### Make the patch
 ```
-quilt refresh
-```
-
-### Remove all patches
-```
-quilt pop -a
+quilt refresh # if more changes made to the file being patched
+quilt pop -a  # revert the file(s) to the download state and add the changes to the patch file
 ```
 
 ### Build the source package
