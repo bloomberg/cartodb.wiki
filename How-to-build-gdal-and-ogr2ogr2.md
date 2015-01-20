@@ -119,7 +119,7 @@ sudo apt-get build-dep ogr2ogr2-static-bin
 ## Building
 ```
 cd gdal-1.10.1/
-fakeroot debian/rules binary
+fakeroot debian/rules binary # a priori this does not clean before building
 ```
 ## Patching
 ### Create a patch for the package
