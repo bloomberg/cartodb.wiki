@@ -96,6 +96,14 @@ $ git commit -m "New version of ogr2ogr2 based on svn repo @${SVN_VERSION}"
 $ git push cartodb ogr2ogr2 upstream
 ```
 
+## Tag the new version
+```
+# Create tag in current commit
+$ git tag -a ogr2ogr2_2.0.0+svn.28306-precise1ubuntu1 -m "Sources for ogr2ogr2-static-bin_2.0.0+svn.28306-precise1ubuntu1_amd64.deb"
+# Upload to the repo
+$ git push cartodb ogr2ogr2_2.0.0+svn.28306-precise1ubuntu1
+```
+
 # Debian packaging crash course
 ## Essential tools
 ```
