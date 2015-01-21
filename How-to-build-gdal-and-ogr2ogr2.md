@@ -64,7 +64,7 @@ $ dch -i
 ```
 $ cd ..
 $ git rm ogr2ogr2_2.0.0+svn.*.orig.tar.gz
-$ SVN_REV=$(git show -s --format=%B upstream | grep trunk | sed -r 's/.*trunk@([0-9]+).*/\1/'`)
+$ SVN_REV=$(git show -s --format=%B upstream | grep git-svn-id | sed -r 's/.*trunk@([0-9]+).*/\1/')
 $ tar -h --exclude='./ogr2ogr2/debian' -czf ogr2ogr2_2.0.0+svn.${SVN_VERSION}.orig.tar.gz ogr2ogr2/
 ```
 
