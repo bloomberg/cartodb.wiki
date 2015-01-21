@@ -17,10 +17,10 @@ Both packages are built and hosted in [launchpad](https://launchpad.net/~cartodb
 ## Setup source repo
 There's a [project in github](https://github.com/rafatower/gdal) in order to simplify the generation of new packages. My recommendation is to clone from the upstream repository (actually a mirror), then fetch the references from the helper repository:
 ```
-$ git clone https://github.com/OSGeo/gdal
-$ cd gdal
-$ git remote add cartodb https://github.com/rafatower/gdal
-$ git fetch cartodb
+git clone https://github.com/OSGeo/gdal
+cd gdal
+git remote add cartodb https://github.com/rafatower/gdal
+git fetch cartodb
 ```
 
 There are two important branches in that repository:
@@ -36,36 +36,37 @@ So, in order to generate a new version from `trunk`:
 
 1. Update trunk from the upstream repo:
 ```
-$ git checkout trunk
-$ git pull origin trunk
+git checkout trunk
+git pull origin trunk
 ```
 
 2. Update the `upstream` branch to make it point to most recent `trunk`:
 ```
-$ git checkout upstream
-$ git merge --ff-only origin/trunk
+git checkout upstream
+git merge --ff-only origin/trunk
 ```
 (the merge should always be a fast-forward)
 
 3. Update the branch that contains the debian packages with `upstream`:
 ```
-$ git checkout ogr2ogr2
-$ git merge upstream
+git checkout ogr2ogr2
+git merge upstream
 ```
 
 4. Modify the `gdal/debian/changelog` file. Beware debian tools are pretty picky with the format of the package changelog.
 ```
-$ git show -s --format=%B upstream # Take note of the svn version it is based on.
-$ cd gdal
-$ dch -i
+git show -s --format=%B upstream # Take note of the svn version it is based on.
+cd gdal
+dch -i
 ```
 
 5. Re-generate the `.tar.gz` with the upstream code:
 ```
-$ cd ..
-$ git rm ogr2ogr2_2.0.0+svn.*.orig.tar.gz
-$ SVN_REV=$(git show -s --format=%B upstream | grep git-svn-id | sed -r 's/.*trunk@([0-9]+).*/\1/')
-$ tar -h --exclude='./ogr2ogr2/debian' -czf ogr2ogr2_2.0.0+svn.${SVN_VERSION}.orig.tar.gz ogr2ogr2/
+cd ..
+git rm ogr2ogr2_2.0.0+svn.*.orig.tar.gz
+SVN_REV=$(git show -s --format=%B upstream | grep git-svn-id | sed -r 's/.*trunk@([0-9]+).*/\1/')
+# make sure the source dir is clean before generating the .tar.gz
+tar -h --exclude='./ogr2ogr2/debian' -czf ogr2ogr2_2.0.0+svn.${SVN_REV}.orig.tar.gz ogr2ogr2/
 ```
 
 ## Generate and upload the source package
@@ -73,35 +74,34 @@ So now you should have the package sources updated locally.
 
 To build the binary package:
 ```
-$ cd ogr2ogr2
-$ debuild -us -uc
+cd ogr2ogr2
+debuild -us -uc
 ```
 
 To build the source package (you need a gpg key to sign it. See [launchpad docs](https://help.launchpad.net/YourAccount/ImportingYourPGPKey) for more info):
 ```
-$ debuild -S -sa -k<GPGKEY>
+# E.g: debuild -S -sa -k'Rafa de la Torre <rtorre@cartodb.com>'
+debuild -S -sa -k<GPGKEY>
 ```
 
 To upload to launchpad and get it built there:
 ```
-$ cd ..
-$ dput ppa:cartodb/gis-testing ogr2ogr2_2.0.0+svn.28306-precise1ubuntu1_source.changes
+cd ..
+dput ppa:cartodb/gis-testing ogr2ogr2_2.0.0+svn.28306-precise1ubuntu1_source.changes
 ```
 
 ## Commit and push the changes
 ```
-$ git add gdal/debian/changelog
-$ git add ogr2ogr2_2.0.0+svn.${SVN_VERSION}.orig.tar.gz
-$ git commit -m "New version of ogr2ogr2 based on svn repo @${SVN_VERSION}"
-$ git push cartodb ogr2ogr2 upstream
+git add gdal/debian/changelog
+git add ogr2ogr2_2.0.0+svn.${SVN_REV}.orig.tar.gz
+git commit -m "New version of ogr2ogr2 based on svn repo @${SVN_REV}"
+git push cartodb ogr2ogr2 upstream
 ```
 
 ## Tag the new version
 ```
-# Create tag in current commit
-$ git tag -a ogr2ogr2_2.0.0+svn.28306-precise1ubuntu1 -m "Sources for ogr2ogr2-static-bin_2.0.0+svn.28306-precise1ubuntu1_amd64.deb"
-# Upload to the repo
-$ git push cartodb ogr2ogr2_2.0.0+svn.28306-precise1ubuntu1
+git tag -a ogr2ogr2_2.0.0+svn.${SVN_REV}-precise1ubuntu1 -m "Sources for ogr2ogr2-static-bin_2.0.0+svn.${SVN_REV}-precise1ubuntu1_amd64.deb"
+git push cartodb ogr2ogr2_2.0.0+svn.${SVN_REV}-precise1ubuntu1
 ```
 
 # Debian packaging crash course
