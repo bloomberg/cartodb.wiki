@@ -1,8 +1,6 @@
 The way to add/change the basemaps available in CartoDB is chaging the config/app_config.yml. Basically you need to add a new entry called ``basemaps``, that entry can have different sections and each section one or more basemaps.
 
-Each section corresponds to an entry in basemaps dialog in CartoDB
-
-
+Each section corresponds to row in CartoDB basemap dialog. If the basemaps entry is not present a set of default basemaps will be used (CartoDB and Stamen ones, check the default basemaps file https://github.com/CartoDB/cartodb/blob/master/lib/assets/javascripts/cartodb/table/default_layers.js)
 
 an example config:
 
