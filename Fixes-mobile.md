@@ -35,4 +35,4 @@ The behaviour of the mobiles (and its browsers) with 'clicks' are very different
 
 And [wax.cartodb.js](https://github.com/CartoDB/cartodb.js/blob/develop/vendor/wax.cartodb.js) has problems with those different situations. 
 
-@rambo developed a patch about Android and clicks some days ago. But today, he had a similar problem. I was talking with him about some "random" behaviour with clicks. He'll work on it too.
+@rambo developed a patch about Android and clicks some days ago. But today, he had a similar problem. I was talking with him about some "random" behaviour with clicks. He will work on it too.
