@@ -15,11 +15,11 @@ Both packages are built and hosted in [launchpad](https://launchpad.net/~cartodb
 
 # Generating a new version of ogr2ogr2
 ## Setup source repo
-There's a [project in github](https://github.com/rafatower/gdal) in order to simplify the generation of new packages. My recommendation is to clone from the upstream repository (actually a mirror), then fetch the references from the helper repository:
+There's a [project in github](https://github.com/cartodb/gdal) in order to simplify the generation of new packages. My recommendation is to clone from the upstream repository (actually a mirror), then fetch the references from the helper repository:
 ```
 git clone https://github.com/OSGeo/gdal
 cd gdal
-git remote add cartodb https://github.com/rafatower/gdal
+git remote add cartodb https://github.com/cartodb/gdal
 git fetch cartodb
 ```
 
@@ -28,8 +28,6 @@ There are two important branches in that repository:
 - `ogr2ogr2` pointing to the source package (all the debian files, see below for more on this).
 
 This is done so that we can simply merge a branch to update the source package while keeping the debian files kind of separated from the upstream changes.
-
-**TODO:** Move this to CartoDB repo.
 
 ## Update with changes in trunk
 So, in order to generate a new version from `trunk`:
