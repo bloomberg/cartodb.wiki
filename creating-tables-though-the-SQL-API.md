@@ -47,3 +47,5 @@ drop table test;
 ```
 
 this drops the table from your CartoDB editor dashboard. It takes some seconds to realize the table is not there so for seconds you could see the old name.
+
+take into account that if you remove a table, all the layers using it **will be removed**. So even if you create a new table with the same name, internally it will be a different table
