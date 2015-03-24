@@ -21,3 +21,8 @@ Backend changes that proposal requires (probably a few could be salvaged from [U
 - Refactor of controller code
 - Small changes to authentication methods to make sure are always sending proper usernames, etc. for validation.
   - Warden sessions might be affected as they rely now on hostname for the authentication realm/scope (user A's realm is `A.cartodb.com`, so `cartodb.com/user/USERNAME` wouldn't work out-of-the-box)
+- Refactor of manual calls to config values regarding subdomains
+- Refactor of manual handcrafted urls
+- JS refactor to send `base_url` (probably now via `.config` instead of `.user_data`)
+- Re-adding support for defining http port
+- Making new format optional or mandatory (needs most of previous work before)
