@@ -38,6 +38,7 @@ Probably a few could be salvaged from [URL Rewrites](https://github.com/CartoDB/
 - Oembed controller low-level tests and changes to use CartoDB url creation and handling functions whenever possible
 - Extract User model methods that operate with URLS to some service object or related class to remove logic from the already hugely heavy model.
 - `public_url` and `domainless_public_url` [from URL rewrite](https://github.com/CartoDB/cartodb/pull/1933/files#diff-4676c008b11a5480d73d4a6de01e45b9R2275) were a good start, but better to fully encapsulate logic. Value object CartoDB::URL is a nice looking solution, could be queried for `has_subdomain?`, `is_domainless?` etc. if needed and just doing a `.to_s` or `.url` would return the wanted "simple string url"
+- [Fixes for Visualization::Member](https://github.com/CartoDB/cartodb/pull/1933/files#diff-39a221071cc72b160782078c80b842bbR337)
 
 ###Frontend changes that proposal requires###
 - JS refactor to send `base_url` (probably now via `.config` instead of `.user_data`)
