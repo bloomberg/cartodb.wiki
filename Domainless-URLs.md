@@ -21,8 +21,15 @@ Backend changes that proposal requires (probably a few could be salvaged from [U
 - Refactor of controller code
 - Small changes to authentication methods to make sure are always sending proper usernames, etc. for validation.
   - Warden sessions might be affected as they rely now on hostname for the authentication realm/scope (user A's realm is `A.cartodb.com`, so `cartodb.com/user/USERNAME` wouldn't work out-of-the-box)
+  - `UsersController.get_authenticated_users()` changes
 - Refactor of manual calls to config values regarding subdomains
 - Refactor of manual handcrafted urls
+- Error of missing user and redirections handling
 - JS refactor to send `base_url` (probably now via `.config` instead of `.user_data`)
-- Re-adding support for defining http port
+- Re-adding support for defining http port, and adding another param for https
 - Making new format optional or mandatory (needs most of previous work before)
+- Oembed controller low-level tests and changes again
+
+Frontend changes that proposal requires:
+- Similar approach to adding a `base_url`
+- Support for `sql_api_template` and `maps_api_template`
