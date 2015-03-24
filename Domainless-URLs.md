@@ -7,11 +7,12 @@ We wish to support disabling (optionally or enforced) subdomains in the url host
 
 ###Proposal that would keep compatibility###
 - `cartodb.com/user/USERNAME`
-- `ORGANIZATION.cartodb.com/user/USERNAME` *
-2nd round:
-- `ORGANIZATION/cartodb/user/USERNAME` * (would require routes.rb changes to have an additional optional param)
+- `ORGANIZATION.cartodb.com/user/USERNAME` (^1)
 
-> * If `/user/` is present, subdomain will be silently ignored.
+2nd round:
+- `ORGANIZATION/cartodb/user/USERNAME` (^1) (would require routes.rb changes to have an additional optional param)
+
+> (^1) If `/user/` is present, subdomain will be silently ignored.
 
 ###Current MVC flow###
 - If there's an incoming request param `user_domain`, subdomain is checked from there, else is obtained from request.host (substracting `session_domain` first, so `USERNAME.cartodb.com` would become `USERNAME`). `user_domain` equals `/u/USERNAME`
