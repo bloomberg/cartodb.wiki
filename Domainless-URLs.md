@@ -1,0 +1,23 @@
+We wish to support disabling (optionally or enforced) subdomains in the url hostnames.
+
+Current urls have this formats:
+- `USERNAME.cartodb.com/`
+- `ORGANIZATION.cartodb.com/u/USERNAME`
+
+A proposal that would keep compatibility would be:
+- `cartodb.com/user/USERNAME`
+- `ORGANIZATION.cartodb.com/user/USERNAME`
+- `ORGANIZATION/cartodb/user/USERNAME` (This one would probably be handled from Nginx or similar)
+
+Current MVC flow is:
+- If there's an incoming request param `user_domain`, subdomain is checked from there, else is obtained from request.host (substracting `session_domain` first, so `USERNAME.cartodb.com` would become `USERNAME`). `user_domain` equals `/u/USERNAME`
+- Then, code (at a few places, sadly is not as clean as should) checks if `user_domain` is a proper user and belongs to an organization. 
+  - If it does checks the org present at request.host. If not valid redirects to valid one.
+- Code also compares `user_domain` with `current_user`, and if different retrieves the User belonging to `user_domain` and stores it as `current_viewer`. This is done when you have a session A and are browsing pages of user B.
+
+
+Backend changes that proposal requires (probably a few could be salvaged from [URL Rewrites](https://github.com/CartoDB/cartodb/pull/1933) branch):
+- Refactor of CartoDB class, both to remove stuff that doesn't belongs there and to add
+- Refactor of controller code
+- Small changes to authentication methods to make sure are always sending proper usernames, etc. for validation.
+  - Warden sessions might be affected as they rely now on hostname for the authentication realm/scope (user A's realm is `A.cartodb.com`, so `cartodb.com/user/USERNAME` wouldn't work out-of-the-box)
