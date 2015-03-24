@@ -1,22 +1,25 @@
+###Intro###
 We wish to support disabling (optionally or enforced) subdomains in the url hostnames.
 
-Current urls have this formats:
+###Current URL formats###
 - `USERNAME.cartodb.com/`
 - `ORGANIZATION.cartodb.com/u/USERNAME`
 
-A proposal that would keep compatibility would be:
+###Proposal that would keep compatibility###
 - `cartodb.com/user/USERNAME`
 - `ORGANIZATION.cartodb.com/user/USERNAME`
 - `ORGANIZATION/cartodb/user/USERNAME` (This one would probably be handled from Nginx or similar)
 
-Current MVC flow is:
+###Current MVC flow###
 - If there's an incoming request param `user_domain`, subdomain is checked from there, else is obtained from request.host (substracting `session_domain` first, so `USERNAME.cartodb.com` would become `USERNAME`). `user_domain` equals `/u/USERNAME`
 - Then, code (at a few places, sadly is not as clean as should) checks if `user_domain` is a proper user and belongs to an organization. 
   - If it does checks the org present at request.host. If not valid redirects to valid one.
 - Code also compares `user_domain` with `current_user`, and if different retrieves the User belonging to `user_domain` and stores it as `current_viewer`. This is done when you have a session A and are browsing pages of user B.
 
 
-Backend changes that proposal requires (probably a few could be salvaged from [URL Rewrites](https://github.com/CartoDB/cartodb/pull/1933) branch):
+###Backend changes that proposal requires###
+Probably a few could be salvaged from [URL Rewrites](https://github.com/CartoDB/cartodb/pull/1933) branch
+
 - Refactor of CartoDB class, both to remove stuff that doesn't belongs there and to add
 - Refactor of controller code
 - Small changes to authentication methods to make sure are always sending proper usernames, etc. for validation.
@@ -30,6 +33,6 @@ Backend changes that proposal requires (probably a few could be salvaged from [U
 - Making new format optional or mandatory (needs most of previous work before)
 - Oembed controller low-level tests and changes again
 
-Frontend changes that proposal requires:
+###Frontend changes that proposal requires###
 - Similar approach to adding a `base_url`
 - Support for `sql_api_template` and `maps_api_template`
