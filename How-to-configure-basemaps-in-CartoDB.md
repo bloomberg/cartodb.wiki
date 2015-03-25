@@ -6,7 +6,7 @@ an example config:
 
 ```yml
 basemaps:
-    cartodb:
+    CartoDB:
       positron_rainbow:
         url: 'http://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png' 
         subdomains: 'abcd' 
