@@ -9,6 +9,7 @@ We wish to support disabling (optionally or enforced) subdomains in the url host
 ###Proposal that would keep compatibility###
 - `cartodb.com/user/USERNAME`
 - `ORGANIZATION.cartodb.com/user/USERNAME` (^1)
+- Config flag to enable/disable this format (for development, custom-installs, etc., but not for cartodb.com)
 
 2nd round:
 - `ORGANIZATION/cartodb/user/USERNAME` (^1) (would require routes.rb changes to have an additional optional param)
