@@ -1,3 +1,5 @@
+**Usage Doc**: [Wiki page](https://github.com/CartoDB/cartodb/wiki/How-to-setup-subdomainless-URLS)
+
 ###Intro###
 We wish to support disabling (optionally or enforced) subdomains in the url hostnames.
 [First approach](https://github.com/CartoDB/cartodb/issues/1693) ([PR](https://github.com/CartoDB/cartodb/pull/1933/files)) was going into too a complex path just for supporting existing `/u/xxxx` multiuser urls, while that is not mandatory.
