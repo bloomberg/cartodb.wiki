@@ -24,8 +24,10 @@ As with other configuration changes, Rails application must be restarted to appl
 
 - Non-default HTTP and HTTPs ports can also be configured here for REST API calls, with the following `app_config.yml`attributes:
 ```ruby
-  http_port:     # nil|integer. HTTP port to use when building urls. Leave empty to use default (80)
-  https_port:    # nil|integer. HTTPS port to use when building urls. Leave empty to use default (443)
+  # nil|integer. HTTP port to use when building urls. Leave empty to use default (80)
+  http_port:     
+  # nil|integer. HTTPS port to use when building urls. Leave empty to use default (443)
+  https_port:    
 ```
 
  
