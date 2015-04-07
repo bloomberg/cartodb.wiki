@@ -42,4 +42,4 @@ When subdomainless urls are used, **organizations will be ignored from the urls*
 
 # References
 
-[Requisites doc](https://github.com/CartoDB/cartodb/wiki/Domainless-URLs)
+[Requisites doc](https://github.com/CartoDB/cartodb/wiki/Domainless-URLs-Requirements-doc)
