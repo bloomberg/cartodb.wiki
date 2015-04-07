@@ -38,3 +38,8 @@ As with other configuration changes, Rails application must be restarted to appl
 If you leave the dot at `session_domain` having subdomainless urls, you will be forced to always have a subdomain. Any will do, but must be present. If you remove the dot it will work as intended without any subdomain.
 
 When subdomainless urls are used, **organizations will be ignored from the urls**. In fact, typing `whatever.cartodb.com/user/user1` and `cartodb.com/user/user1` is the same. The platform will replicate the sent subdomain fragment to avoid CORS errors but no existing organization checks will be performed. You should be able to use them, assign quota to the organization users, etc.
+
+
+# References
+
+[Requisites doc](https://github.com/CartoDB/cartodb/wiki/Domainless-URLs)
