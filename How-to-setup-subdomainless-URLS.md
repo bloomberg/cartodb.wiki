@@ -20,7 +20,7 @@ This page details the steps to make it work and the limitations it has.
   subdomainless_urls: true
 ```
 
-
+As with other configuration changes, Rails application must be restarted to apply them.
 
 # Limitations
 
