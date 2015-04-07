@@ -9,19 +9,26 @@ This page details the steps to make it work and the limitations it has.
 # Configuration changes
 
 - For a default installation, `app_config.yml` contains this relevant values:
-```
+```ruby
   session_domain:     '.localhost.lan'
   subdomainless_urls: false
 ```
 
 - To activate subdomainless urls, change to (notice the removed starting dot from `session_domain`: 
-```
+```ruby
   session_domain:     'localhost.lan'
   subdomainless_urls: true
 ```
 
 As with other configuration changes, Rails application must be restarted to apply them.
 
+- Non-default HTTP and HTTPs ports can also be configured here for REST API calls, with the following `app_config.yml`attributes:
+```ruby
+  http_port:     # nil|integer. HTTP port to use when building urls. Leave empty to use default (80)
+  https_port:    # nil|integer. HTTPS port to use when building urls. Leave empty to use default (443)
+```
+
+ 
 # Limitations
 
 If you leave the dot at `session_domain` having subdomainless urls, you will be forced to always have a subdomain. Any will do, but must be present. If you remove the dot it will work as intended without any subdomain.
