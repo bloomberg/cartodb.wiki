@@ -72,7 +72,3 @@ This is the recommended function to use when doing tasks like building Rails `fo
 
 `CartoDB.path` Generates a URL path **after** the `/u/xxxx` or `/user/xxxx` fragment (e.g. `cartodb.com/u/USER/ACTION/ID` -> `ACTION/ID`). 
 This is useful when you already have the hostname somewhere else (e.g. CartoDB's javascript libraries store the logged in user hostname at `user_data.base_url` and use it as a base for many URLs).
-
-# References
-
-[Requisites doc](https://github.com/CartoDB/cartodb/wiki/Domainless-URLs-Requirements-doc)
