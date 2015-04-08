@@ -68,8 +68,10 @@ CartoDB.path(controller, path, params={})
 `CartoDB.base_url` Only generates the hostname and path up until `/user/xxxx` or `/u/xxxx`, so it is meant for scenarios when you want only the hostname, or wish to do some advanced URL crafting (usually concatenating with a `CartoDB.path`). Its syntax is less smart than `.url` and `.path`, so use with care.
 
 `CartoDB.url` Generates a full URL. If you don't care or want to support multiuser, `user` param can be ignored, but if must be compatible with multiuser you have to specify a `User` instance (which most times will be `current_user`).  By specifying the `User` instance, it will check if the user belongs or not to an organization and craft the appropiate URL.
+This is the recommended function to use when doing tasks like building Rails `forms`, performing `redirect_to` calls and similar tasks.
 
-`CartoDB.path` Generates a URL path **after** the `/u/xxxx` or `/user/xxxx` fragment (e.g. `cartodb.com/u/USER/ACTION/ID` -> `ACTION/ID`). This is useful when you already have the hostname somewhere else (e.g. CartoDB's javascript libraries store the logged in user hostname at `user_data.base_url` and use it as a base for many URLs).
+`CartoDB.path` Generates a URL path **after** the `/u/xxxx` or `/user/xxxx` fragment (e.g. `cartodb.com/u/USER/ACTION/ID` -> `ACTION/ID`). 
+This is useful when you already have the hostname somewhere else (e.g. CartoDB's javascript libraries store the logged in user hostname at `user_data.base_url` and use it as a base for many URLs).
 
 # References
 
