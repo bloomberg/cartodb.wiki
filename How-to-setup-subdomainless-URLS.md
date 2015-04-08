@@ -45,6 +45,11 @@ When subdomainless urls are used, **organizations will be ignored from the urls*
 To support this options, you **should not** use standard Rails `_url` and `_path` routing helper methods. Instead, you have available this methods:
 
 ```ruby
+# Warning, if subdomains are allowed includes the username as the subdomain,
+#  but else returns a base url WITHOUT '/u/username'
+CartoDB.base_url(subdomain, org_username=nil, protocol_override=nil)
+```
+```ruby
 # Helper method to encapsulate Rails full URL generation compatible with our subdomainless mode
 # @param context ActionController::Base or a View or something that holds a request
 # @param path String Rails route name
@@ -59,14 +64,12 @@ CartoDB.url(context, path, params={}, user = nil)
 # @param params Hash Parameters to send to the url (Optional)
 CartoDB.path(controller, path, params={})
 ```
-```ruby
-# Warning, if subdomains are allowed includes the username as the subdomain,
-#  but else returns a base url WITHOUT '/u/username'
-CartoDB.base_url(subdomain, org_username=nil, protocol_override=nil)
-```
 
-`CartoDB.base_url` Only generates the hostname and path up until `/user/xxxx` or `/u/xxxx`.
+`CartoDB.base_url` Only generates the hostname and path up until `/user/xxxx` or `/u/xxxx`, so it is meant for scenarios when you want only the hostname, or wish to do some advanced URL crafting (usually concatenating with a `CartoDB.path`). Its syntax is less smart than `.url` and `.path`, so use with care.
 
+`CartoDB.url` Generates a full URL. If you don't care or want to support multiuser, `user` param can be ignored, but if must be compatible with multiuser you have to specify a `User` instance (which most times will be `current_user`).  By specifying the `User` instance, it will check if the user belongs or not to an organization and craft the appropiate URL.
+
+`CartoDB.path` Generates a URL path **after** the `/u/xxxx` or `/user/xxxx` fragment (e.g. `cartodb.com/u/USER/ACTION/ID` -> `ACTION/ID`). This is useful when you already have the hostname somewhere else (e.g. CartoDB's javascript libraries store the logged in user hostname at `user_data.base_url` and use it as a base for many URLs).
 
 # References
 
