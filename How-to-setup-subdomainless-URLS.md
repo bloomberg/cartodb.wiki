@@ -40,6 +40,34 @@ If you leave the dot at `session_domain` having subdomainless urls, you will be 
 When subdomainless urls are used, **organizations will be ignored from the urls**. In fact, typing `whatever.cartodb.com/user/user1` and `cartodb.com/user/user1` is the same. The platform will replicate the sent subdomain fragment to avoid CORS errors but no existing organization checks will be performed. You should be able to use them, assign quota to the organization users, etc.
 
 
+# Developer info
+
+To support this options, you **should not** use standard Rails `_url` and `_path` routing helper methods. Instead, you have available this methods:
+
+```ruby
+# Helper method to encapsulate Rails full URL generation compatible with our subdomainless mode
+# @param context ActionController::Base or a View or something that holds a request
+# @param path String Rails route name
+# @param params Hash Parameters to send to the url (Optional)
+# @param user User (Optional) If not sent will use subdomain or /user/xxx from controller request
+CartoDB.url(context, path, params={}, user = nil)
+```
+```ruby
+# Helper method to encapsulate Rails URL path generation compatible with our subdomainless mode
+# @param controller ActionController::Base
+# @param path String Rails route name
+# @param params Hash Parameters to send to the url (Optional)
+CartoDB.path(controller, path, params={})
+```
+```ruby
+# Warning, if subdomains are allowed includes the username as the subdomain,
+#  but else returns a base url WITHOUT '/u/username'
+CartoDB.base_url(subdomain, org_username=nil, protocol_override=nil)
+```
+
+`CartoDB.base_url` Only generates the hostname and path up until `/user/xxxx` or `/u/xxxx`.
+
+
 # References
 
 [Requisites doc](https://github.com/CartoDB/cartodb/wiki/Domainless-URLs-Requirements-doc)
