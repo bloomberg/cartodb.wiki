@@ -2,12 +2,15 @@ The way to add/change the basemaps available in CartoDB is chaging the config/ap
 
 Each section corresponds to row in CartoDB basemap dialog. If the basemaps entry is not present a set of default basemaps will be used (CartoDB and Stamen ones, check the default basemaps file https://github.com/CartoDB/cartodb/blob/master/lib/assets/javascripts/cartodb/table/default_layers.js)
 
+Also, it's always necessary to have a default basemap among all the confifured ones in the app_config.yml. The way to set a basemap as default a "default" attribute needs to be added to the basemap. There can be several basemaps in the config with the attribute default set, however, only the first one found in the same order than in the app_config will be used as default.
+
 an example config:
 
 ```yml
 basemaps:
     CartoDB:
       positron_rainbow:
+        default: true
         url: 'http://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png' 
         subdomains: 'abcd' 
         minZoom: '0' 
