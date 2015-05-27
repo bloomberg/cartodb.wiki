@@ -15,3 +15,4 @@ Current infowindow API has done its work but many users are asking for more, thi
 
 # reference
  - gmaps infowindow api: https://developers.google.com/maps/documentation/javascript/reference?hl=es#InfoWindow
+ - leaflet popup api: http://leafletjs.com/reference.html#popup
