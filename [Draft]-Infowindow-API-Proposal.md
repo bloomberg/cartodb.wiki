@@ -11,6 +11,9 @@ Current Infowindow API is okay, but users are asking for more. Let's see can we 
 Here's an example (using `cartodb.createLayer`):
 
 ```
+
+var map = L.map('map', { ... });
+
 cartodb.createLayer(map, {
   ...
   })
