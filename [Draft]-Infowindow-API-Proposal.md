@@ -104,7 +104,7 @@ More info [here](http://docs.cartodb.com/cartodb-platform/cartodb-js.html#layerf
   - Getting/setting the position (latlng) of the infowindow (also an option).
   - Open an infowindow in a map (in the given position or in the position of an associated marker).
   - Listen to events that are triggered when attributes change, DOM inside of the infowindow is ready, etc.
- - [Leaflet Popup API](http://leafletjs.com/reference.html#popup).
+ - [Leaflet Popup API](http://leafletjs.com/reference.html#popup). Features:
   - Customize the infowindow via options.
   - Add a popup to a map.
   - Open a popup on a map.
