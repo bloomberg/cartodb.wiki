@@ -4,7 +4,7 @@ Current Infowindow API has been very good so far, but users are asking for more.
 
 ## What we have today
 
-# Adding an infowindow to a sublayer
+### Adding an infowindow to a sublayer
 
 `vis.addInfowindow(map, layer, fields [, options])` allows us to setup an infowindow for a layer.
 
@@ -26,7 +26,7 @@ cartodb.createLayer(map, {
 More info [here])http://docs.cartodb.com/cartodb-platform/cartodb-js.html#visaddinfowindowmap-layer-fields--options).
 
 
-# Customizing infowindows
+### Customizing infowindows
 
 Infowindows can be customized via `sublayer.infowindow`. This is a Backbone.Model with the following attributes: `template`, `sanitizeTemplate`, `width`, 
 `maxHeight` (more info [here](http://docs.cartodb.com/cartodb-platform/cartodb-js.html#sublayerinfowindow)). This exposes some more attributes like: `fields`, etc.
