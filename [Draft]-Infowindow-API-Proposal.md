@@ -101,8 +101,12 @@ More info [here](http://docs.cartodb.com/cartodb-platform/cartodb-js.html#layerf
 
 New features:
 
+- Open an infowindow in a position / feature.
+- Close an infowindow.
+- Listen to events on infowindows (DOMReady).
+- ...
 
-
+TODO: Continue with the specification of the API.
 
 ## Existing JS APIs for infowindows/popups:
  - [GMaps InfoWindow API](https://developers.google.com/maps/documentation/javascript/reference?hl=es#InfoWindow). Features:
