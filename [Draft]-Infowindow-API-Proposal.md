@@ -4,10 +4,34 @@ Current Infowindow API has been very good so far, but users are asking for more.
 
 ## What we have today
 
-Right now, it's possible to work and customize infowindows via `sublayer.infowindow`. This is a Backbone.Model with the following attributes: `template`, `sanitizeTemplate`, `width`, 
-`maxHeight` (more info [here](http://docs.cartodb.com/cartodb-platform/cartodb-js.html#sublayerinfowindow)).
+# Adding an infowindow to a sublayer
 
-We can do things like:
+`vis.addInfowindow(map, layer, fields [, options])` allows us to setup an infowindow for a layer.
+
+Here's an example:
+
+```
+cartodb.createLayer(map, {
+  ...
+  })
+  .addTo(map)
+  .done(function(layer) {
+    var sublayer = layer.getSubLayer(0);
+    sublayer.setInteraction(true);
+
+    cdb.vis.Vis.addInfowindow(map, sublayer, ['cartodb_id','name']);
+  });
+```
+
+More info [here])http://docs.cartodb.com/cartodb-platform/cartodb-js.html#visaddinfowindowmap-layer-fields--options).
+
+
+# Customizing infowindows
+
+Infowindows can be customized via `sublayer.infowindow`. This is a Backbone.Model with the following attributes: `template`, `sanitizeTemplate`, `width`, 
+`maxHeight` (more info [here](http://docs.cartodb.com/cartodb-platform/cartodb-js.html#sublayerinfowindow)). This exposes some more attributes like: `fields`, etc.
+
+Here's an example:
 
 ```
   ...
@@ -32,4 +56,4 @@ We can do things like:
 
 # Similar JS APIs for infowindows/popups:
  - [GMaps InfoWindow API](https://developers.google.com/maps/documentation/javascript/reference?hl=es#InfoWindow).
- - [Leaflet Popup API](http://leafletjs.com/reference.html#popup). 
+ - [Leaflet Popup API](http://leafletjs.com/reference.html#popup).
