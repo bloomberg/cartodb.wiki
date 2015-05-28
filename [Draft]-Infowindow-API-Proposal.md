@@ -98,5 +98,15 @@ More info [here](http://docs.cartodb.com/cartodb-platform/cartodb-js.html#layerf
  - Customize infowindow size from CartoDB. Currently this can be done using cartodb.js using a hack (so an API endpoint should be provided for that ([example](https://gist.github.com/javisantana/6696187)).
 
 ## Existing JS APIs for infowindows/popups:
- - [GMaps InfoWindow API](https://developers.google.com/maps/documentation/javascript/reference?hl=es#InfoWindow).
+ - [GMaps InfoWindow API](https://developers.google.com/maps/documentation/javascript/reference?hl=es#InfoWindow). Features:
+  - Customize the infowindow via options.
+  - Getting/setting the content of an infowindow (also an option).
+  - Getting/setting the position (latlng) of the infowindow (also an option).
+  - Open an infowindow in a map (in the given position or in the position of an associated marker).
+  - Listen to events that are triggered when attributes change, DOM inside of the infowindow is ready, etc.
  - [Leaflet Popup API](http://leafletjs.com/reference.html#popup).
+  - Customize the infowindow via options.
+  - Add a popup to a map.
+  - Open a popup on a map.
+  - Getting/setting the content of the popup.
+  - Getting/setting the position (latlng) of the popup.
