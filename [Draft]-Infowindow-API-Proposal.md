@@ -67,6 +67,25 @@ Here's an example:
 
 More info [here](http://docs.cartodb.com/cartodb-platform/cartodb-js.html#sublayerinfowindow).
 
+### Hacking a custom infowindow
+
+Someone could hack a custom infowindow by listening and taking advantage of the `featureClick` event on a sublayer.
+
+Here's an example:
+
+```
+  sublayer.setInteraction(true);
+  sublayer.setInteractivity('place');
+
+  sublayer.on('featureClick', function(e, latlng, pos, data, layerNumber) {
+    cartodb.log.log(e, latlng, pos, data, layerNumber);
+    $("#myInfowindow").css({'display':'block','left':pos.x-75,'bottom':($(window).height()-pos.y+20), 'cursor': 'pointer'});
+    $("#myInfowindow").find('p').text(data.place);
+  });
+```
+
+More info [here](http://docs.cartodb.com/cartodb-platform/cartodb-js.html#layerfeatureclickevent-latlng-pos-data-layerindex).
+
 ## What users are asking for
 
  - Create infowindows form scratch (without the need of a viz.json).
