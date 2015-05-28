@@ -2,9 +2,7 @@
 
 Current Infowindow API is okay, but users are asking for more. Let's see can we can improve that! :smile: 
 
-## What we have today
-
-There are (at least) a couple of ways that we can work with infowindows:
+## What we have today (06/2015)
 
 ### Adding infowindows dynamically
 
