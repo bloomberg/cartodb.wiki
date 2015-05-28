@@ -4,7 +4,7 @@ Current Infowindow API has been very good so far, but users are asking for more.
 
 ## What we have today
 
-### Adding an infowindow to a sublayer
+### Adding an infowindow
 
 `cdb.vis.Vis.addInfowindow(map, layer, fields [, options])` allows us to setup an infowindow for a layer. We need to pass a native map, the sublayer and an array of strings with the names of the fields that will be displayed. Some options (`template`, etc.) can also be specified, but **they are not documented in the docs**.
 
@@ -22,6 +22,25 @@ cartodb.createLayer(map, {
     cdb.vis.Vis.addInfowindow(map, sublayer, ['cartodb_id','name']);
   });
 ```
+
+Or:
+
+```
+cartodb.createVis('map', 'https://wadus.cartodb.com/api/v2/viz/48b32c96-ffce-11e4-96bd-0e4fddd5de28/viz.json', {...})
+  .done(function(vis, layers) {
+    var sublayer = layers[1].getSubLayer(0);
+
+    // you can get the native map to work with it
+    var map = vis.getNativeMap();
+
+    // It doesn't work if we don't set this
+    map.viz = vis;
+
+    cdb.vis.Vis.addInfowindow(map, sublayer, ['cartodb_id','name']);
+  })
+
+```
+
 
 More info [here](http://docs.cartodb.com/cartodb-platform/cartodb-js.html#visaddinfowindowmap-layer-fields--options).
 
