@@ -95,6 +95,13 @@ More info [here](http://docs.cartodb.com/cartodb-platform/cartodb-js.html#layerf
  - Manage layer order interaction properly.
  - Customize infowindow size from CartoDB. Currently this can be done using cartodb.js using a hack (so an API endpoint should be provided for that ([example](https://gist.github.com/javisantana/6696187)).
 
+## Infowindow API 2.0
+
+New features:
+
+
+
+
 ## Existing JS APIs for infowindows/popups:
  - [GMaps InfoWindow API](https://developers.google.com/maps/documentation/javascript/reference?hl=es#InfoWindow). Features:
   - Customize the infowindow via options.
