@@ -37,6 +37,9 @@ cartodb.createVis('map', 'https://wadus.cartodb.com/api/v2/viz/48b32c96-ffce-11e
     map.viz = vis;
 
     cdb.vis.Vis.addInfowindow(map, sublayer, ['cartodb_id','name']);
+
+    // Since we have the `vis` here, it would probably be easier to do something like:
+    // vis.addInfowindow(sublayer, ['cartodb_id','name']);
   })
 
 ```
