@@ -1,6 +1,6 @@
 ## Intro
 
-Current Infowindow API has been very good so far, but users are asking for more. Let's see can we can improve that! :smile: 
+Current Infowindow API is okay, but users are asking for more. Let's see can we can improve that! :smile: 
 
 ## What we have today
 
