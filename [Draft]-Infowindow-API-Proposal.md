@@ -4,8 +4,8 @@ Current Infowindow API has been very good so far, but users are asking for more.
 
 ## What we have today
 
-Right now, it's possible to work and customize infowindows via `sublayer.infowindow`. This is a Backbone.Model with the following attributes: template, sanitizeTemplate, width, 
-maxHeight (more info [here](http://docs.cartodb.com/cartodb-platform/cartodb-js.html#sublayerinfowindow)).
+Right now, it's possible to work and customize infowindows via `sublayer.infowindow`. This is a Backbone.Model with the following attributes: `template`, `sanitizeTemplate`, `width`, 
+`maxHeight` (more info [here](http://docs.cartodb.com/cartodb-platform/cartodb-js.html#sublayerinfowindow)).
 
 We can do things like:
 
