@@ -97,7 +97,7 @@ More info [here](http://docs.cartodb.com/cartodb-platform/cartodb-js.html#layerf
  - Manage layer order interaction properly.
  - Customize infowindow size from CartoDB. Currently this can be done using cartodb.js using a hack (so an API endpoint should be provided for that ([example](https://gist.github.com/javisantana/6696187)).
 
-## Infowindow API 2.0
+## New API
 
 New features:
 
