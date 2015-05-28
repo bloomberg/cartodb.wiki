@@ -1,8 +1,8 @@
-# Intro
+## Intro
 
-Current Infowindow API has been very good so far, but users are asking for more.
+Current Infowindow API has been very good so far, but users are asking for more. Let's see can we can improve that! :smile: 
 
-# What we have today
+## What we have today
 
 Right now, it's possible to work and customize infowindows via `sublayer.infowindow`. This is a Backbone.Model with the following attributes: template, sanitizeTemplate, width, 
 maxHeight (more info [here](http://docs.cartodb.com/cartodb-platform/cartodb-js.html#sublayerinfowindow)).
@@ -19,7 +19,7 @@ We can do things like:
   ...
 ```
 
-## Feature requests
+## What users are asking for
 
  - create infowindows form scratch (without the need of a viz.json).
  - open/close infowindow from javascript api (and be able to listen those events). [example](https://gist.github.com/javisantana/7b817fda1e7511c451c7).
