@@ -23,7 +23,7 @@ cartodb.createLayer(map, {
   });
 ```
 
-More info [here])http://docs.cartodb.com/cartodb-platform/cartodb-js.html#visaddinfowindowmap-layer-fields--options).
+More info [here](http://docs.cartodb.com/cartodb-platform/cartodb-js.html#visaddinfowindowmap-layer-fields--options).
 
 
 ### Customizing infowindows
