@@ -8,7 +8,7 @@ Current Infowindow API has been very good so far, but users are asking for more.
 
 `cdb.vis.Vis.addInfowindow(map, layer, fields [, options])` allows us to setup an infowindow for a layer. We need to pass a native map, the sublayer and an array of strings with the names of the fields that will be displayed. Some options (`template`, etc.) can also be specified, but **they are not documented in the docs**.
 
-Here's an example:
+Here's an example (using `cartodb.createLayer`):
 
 ```
 cartodb.createLayer(map, {
@@ -23,7 +23,7 @@ cartodb.createLayer(map, {
   });
 ```
 
-Or:
+And here's another example (using `cartodb.createVis`):
 
 ```
 cartodb.createVis('map', 'https://wadus.cartodb.com/api/v2/viz/48b32c96-ffce-11e4-96bd-0e4fddd5de28/viz.json', {...})
@@ -41,9 +41,7 @@ cartodb.createVis('map', 'https://wadus.cartodb.com/api/v2/viz/48b32c96-ffce-11e
 
 ```
 
-
 More info [here](http://docs.cartodb.com/cartodb-platform/cartodb-js.html#visaddinfowindowmap-layer-fields--options).
-
 
 ### Customizing infowindows
 
