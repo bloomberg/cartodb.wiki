@@ -17,7 +17,7 @@ cartodb.createLayer(map, {
   .addTo(map)
   .done(function(layer) {
     var sublayer = layer.getSubLayer(0);
-    sublayer.setInteraction(true);
+    sublayer.setInteraction(true); // It looks like this is not necessary
 
     cdb.vis.Vis.addInfowindow(map, sublayer, ['cartodb_id','name']);
   });
