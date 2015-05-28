@@ -6,7 +6,7 @@ Current Infowindow API has been very good so far, but users are asking for more.
 
 ### Adding an infowindow to a sublayer
 
-`cdb.vis.Vis.addInfowindow(map, layer, fields [, options])` allows us to setup an infowindow for a layer. We need to pass a native map, the sublayer and an array of strings with the names of the fields that will be displayed. Some options (`template`, etc.)can also be specified, but **they are not documented in the docs**.
+`cdb.vis.Vis.addInfowindow(map, layer, fields [, options])` allows us to setup an infowindow for a layer. We need to pass a native map, the sublayer and an array of strings with the names of the fields that will be displayed. Some options (`template`, etc.) can also be specified, but **they are not documented in the docs**.
 
 Here's an example:
 
