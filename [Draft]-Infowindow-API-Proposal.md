@@ -29,7 +29,7 @@ More info [here](http://docs.cartodb.com/cartodb-platform/cartodb-js.html#visadd
 ### Customizing infowindows
 
 Infowindows can be customized via `sublayer.infowindow`. This is a Backbone.Model with the following attributes: `template`, `sanitizeTemplate`, `width`, 
-`maxHeight`. This exposes some more attributes like: `fields`, etc.
+`maxHeight`. This model exposes some more attributes like: `fields`, etc, but they are not documented.
 
 Here's an example:
 
