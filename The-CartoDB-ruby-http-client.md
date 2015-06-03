@@ -5,8 +5,6 @@
 # Design
 Most http requests are done through Typhoeus. The class `Carto::HttpClient` wraps over the creation of `Typhoeus::Request` objects so that no big changes are required to make existing code work.
 
-The factory method `Carto::HttpClient.get(tag, extra_options = {})` will return always the same instance for the same tag and maintain them in memory.
-
 The `tag` is a string used to identify and group by the source of the requests. E.g: `search_api`, `geocoder`, etc.
 
 # Usage
