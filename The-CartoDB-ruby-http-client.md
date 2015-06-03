@@ -43,7 +43,6 @@ response = http_client.post("www.example.com",
 The logging facility will spit traces to a log file `"#{Rails.root}/log/http_client.log"`. They look like this:
 ```json
 {"tag":"downloader","hostname":"cartodbv3","method":"head","request_url":"https://gist.githubusercontent.com/rafatower/86760ea861ef4586e681/raw/10a35180ada27c7ea1eedc9a05f0d52438f5776f/five_countries.csv","total_time":0.037876,"response_code":200,"response_body_size":0}
-{"tag":"downloader","hostname":"cartodbv3","method":"","request_url":"https://gist.githubusercontent.com/rafatower/86760ea861ef4586e681/raw/10a35180ada27c7ea1eedc9a05f0d52438f5776f/five_countries.csv","total_time":0.037270000000000025,"response_code":200,"response_body_size":0}
 ```
 
 # Configuration
