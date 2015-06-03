@@ -7,8 +7,12 @@ Most http requests are done through Typhoeus. The class `Carto::HttpClient` wrap
 
 The factory method `Carto::HttpClient.get(tag, extra_options = {})` will return always the same instance for the same tag and maintain all of them in memory.
 
+The `tag` is a string used to identify the source of the requests. E.g: `search_api`, `geocoder`, etc.
+
 # Usage
 ```ruby
+require_relative 'lib/carto/http_client'
+
 # Get a client with logger facilities
 http_client = Carto::HttpClient.get('my_tag', log_requests: true)
 
