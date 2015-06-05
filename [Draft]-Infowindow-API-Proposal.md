@@ -86,10 +86,11 @@ Here's an example:
 
 More info [here](http://docs.cartodb.com/cartodb-platform/cartodb-js.html#layerfeatureclickevent-latlng-pos-data-layerindex).
 
-## What we've learned about infowindows
+## Facts about infowindows in CartoDB
 
-- A visualization can only have one infowindow.
-- The information that is displayed in the infowindow (fields) is always associated to a feature (that belongs to a mapnik/cartodb sublayer).
+- A visualization can only have one opened infowindow at a time.
+- The information (fields) that is displayed in the infowindow is always linked to a feature that belongs to a mapnik/cartodb sublayer.
+- The attributes that are displayed in the infowindow are retrieved using the Maps API.
 
 ## What users are asking for
 
