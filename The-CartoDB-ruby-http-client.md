@@ -9,10 +9,10 @@ The `tag` is a string used to identify and group by the source of the requests. 
 
 # Usage
 ```ruby
-require_relative 'lib/carto/http_client'
+require_relative 'lib/carto/http/client'
 
 # Get a client with logger facilities
-http_client = Carto::HttpClient.get('my_tag', log_requests: true)
+http_client = Carto::Http::Client.get('my_tag', log_requests: true)
 
 # Create a wrapped request object
 request = http_client.request("www.example.com",
