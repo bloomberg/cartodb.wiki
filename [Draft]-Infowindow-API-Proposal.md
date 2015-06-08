@@ -111,9 +111,11 @@ Other requests:
 New features:
 
 - Open an infowindow in a position / feature.
+
+
 - Close an infowindow.
 - Listen to events on infowindows (DOMReady).
-- ...
+- Dynamic queries from the infowindow.
 
 TODO: Continue with the specification of the API.
 
