@@ -88,16 +88,18 @@ More info [here](http://docs.cartodb.com/cartodb-platform/cartodb-js.html#layerf
 
 ## Facts about infowindows in CartoDB
 
-- A visualization can only have one opened infowindow at a time.
-- The information (fields) that is displayed in the infowindow is always linked to a feature that belongs to a mapnik/cartodb sublayer.
-- The attributes that are displayed in the infowindow are retrieved using the Maps API.
+- A visualization/map can only have one opened infowindow at a time.
+- The information (fields/attributes) that is displayed in the infowindow is always linked to a feature that belongs to a mapnik/cartodb sublayer.
+- The attributes that are displayed in the infowindow are retrieved using the Maps API (attributes endpoint).
 
 ## What users are asking for
 
+ 1. Open an infowindow from javascript and listen to events to know when this happens ([example](https://gist.github.com/javisantana/7b817fda1e7511c451c7)).
+ 2. Close an infowindow.
+ 3. Change data provider for infowindows. For example: many users want to show data from a custom sql based on cartodb_id and other stuff ([example](https://gist.github.com/javisantana/6451830)).
+ 
  - Create infowindows form scratch (without the need of a viz.json).
- - Open/close an infowindow from javascript and listen to events to know when this happens ([example](https://gist.github.com/javisantana/7b817fda1e7511c451c7)).
  - DOMready events to do things after infowindow it's rendered.
- - Change data provider for infowindows. For example: many users want to show data from a custom sql based on cartodb_id and other stuff ([example](https://gist.github.com/javisantana/6451830)).
  - Show custom content, like graphs generated using Google Charts ([example](https://gist.github.com/javisantana/7690143)).
  - Extend template formatting options (to format numbers and so on).
  - Manage layer order interaction properly.
