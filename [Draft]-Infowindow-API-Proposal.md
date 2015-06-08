@@ -97,7 +97,8 @@ More info [here](http://docs.cartodb.com/cartodb-platform/cartodb-js.html#layerf
  1. Open an infowindow from javascript and listen to events to know when this happens ([example](https://gist.github.com/javisantana/7b817fda1e7511c451c7)).
  2. Close an infowindow.
  3. Change data provider for infowindows. For example: many users want to show data from a custom sql based on cartodb_id and other stuff ([example](https://gist.github.com/javisantana/6451830)).
- 
+
+Other requests:
  - Create infowindows form scratch (without the need of a viz.json).
  - DOMready events to do things after infowindow it's rendered.
  - Show custom content, like graphs generated using Google Charts ([example](https://gist.github.com/javisantana/7690143)).
