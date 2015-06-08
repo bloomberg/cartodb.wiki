@@ -149,7 +149,7 @@ sublayer.infowindow.disable(); // Disables the infowindow for the layer
 // Events
 sublayer.infowindow.on('open', function() { ... });
 sublayer.infowindow.on('close', function() { ... });
-sublayer.infowindow.on('load', function() { ... })
+sublayer.infowindow.on('load', function(featureId, data) { ... }); // Data has been rendered
 
 ```
 
