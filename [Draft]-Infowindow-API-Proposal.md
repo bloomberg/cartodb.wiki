@@ -108,16 +108,50 @@ Other requests:
 
 ## New API
 
-New features:
+Infowindows will now be accessed through sublayers.
 
-- Open an infowindow in a position / feature.
+```js
 
+// Accessing infowindows
+sublayer.infowindow // Returns a cartodb.Infowindow
 
-- Close an infowindow.
-- Listen to events on infowindows (DOMReady).
-- Dynamic queries from the infowindow.
+// Updating infowindows
+sublayer.infowindow.set({
+  template: '<p>wadus: {{ wadus }}</p>', // string, mustache, function(data){},
+  fields: ['wadus'],
+  sanitizeTemplate: true|false,
+  width: 400,
+  maxHeight: 300
+});
 
-TODO: Continue with the specification of the API.
+// Opening an infowindow on a sublayer feature
+sublayer.infowindow.open('23234');
+
+// Setting a dynamic function as a template for the infowindow. Function
+// can return a string with the template or a Promise.
+sublayer.infowindow.set('template', function(data) {
+  var promise = new cartodb.Promise();
+
+  $.get('http://javi.cartodb.com/api/v1/sql?q=select * from generate_series(1, 3) AS wadus', function(data) {
+    var rows = _.pluck(data.rows, 'generate_series');
+    var template = "<p>{{ rows[0].wadus }}</p>"
+    promise.trigger('done', template);
+  })
+
+  return promise;
+});
+
+sublayer.infowindow.isOpened(); // Returns true if there's an opened infowindow
+sublayer.infowindow.close();  // Closes the infowindow (if opened)
+sublayer.infowindow.enable(); // Enables the infowindow for the layer
+sublayer.infowindow.disable(); // Disables the infowindow for the layer
+
+// Events
+sublayer.infowindow.on('open', function() { ... });
+sublayer.infowindow.on('close', function() { ... });
+sublayer.infowindow.on('load', function() { ... })
+
+```
 
 ## Existing JS APIs for infowindows/popups:
  - [GMaps InfoWindow API](https://developers.google.com/maps/documentation/javascript/reference?hl=es#InfoWindow). Features:
