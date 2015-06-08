@@ -108,7 +108,7 @@ Other requests:
 
 ## New API
 
-Infowindows will now always be accessed through sublayers, instead of relying on `cdb.vis.Vis.addInfowindow`.
+Infowindows will now always be accessed through sublayers and the `cartodb.Infowindow` object, instead of relying on `cdb.vis.Vis.addInfowindow`.
 
 ```js
 
