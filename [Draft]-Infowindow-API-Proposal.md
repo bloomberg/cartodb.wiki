@@ -4,6 +4,42 @@ Current Infowindow API is okay, but users are asking for more. Let's see can we 
 
 ## What we have today (06/2015)
 
+### Loading infowindows
+
+Infowindows are part of the viz.json.
+
+```
+{
+  ...
+  "layers": [
+    {
+      ...
+      "type": "layergroup",
+      "options": {
+        "layer_definition": {
+          "layers": [
+            {
+              ...
+              "infowindow": {
+                "fields": [],
+                "template_name": "table/views/infowindow_light",
+                "template": "<div class=\"cartodb-popup v2\">\n  <a href=\"#close\" class=\"cartodb-popup-close-button close\">x</a>\n  <div class=\"cartodb-popup-content-wrapper\">\n    <div class=\"cartodb-popup-content\">\n      {{#content.fields}}\n        {{#title}}<h4>{{title}}</h4>{{/title}}\n        {{#value}}\n          <p {{#type}}class=\"{{ type }}\"{{/type}}>{{{ value }}}</p>\n        {{/value}}\n        {{^value}}\n          <p class=\"empty\">null</p>\n        {{/value}}\n      {{/content.fields}}\n    </div>\n  </div>\n  <div class=\"cartodb-popup-tip-container\"></div>\n</div>\n",
+                "alternative_names": {},
+                "width": 226,
+                "maxHeight": 180
+              },
+              ...
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
+```
+
+There are a couple of classes that handle infowindows: `cdb.geo.ui.InfowindowModel` and `cdb.geo.ui.Infowindow`.
+
 ### Adding infowindows dynamically
 
 `cdb.vis.Vis.addInfowindow(map, layer, fields [, options])` allows us to setup an infowindow for a layer. We need to pass a native map, the sublayer and an array of strings with the names of the fields that will be displayed. The following options could be specified: `templateType`, `triggerEvent`, `templateName`, `extraFields`, `cursorInteraction` (but **they are not documented in the docs**).
