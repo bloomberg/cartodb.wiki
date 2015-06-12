@@ -117,7 +117,7 @@ CREATE FOREIGN TABLE films (
         use_postgis 'true', -- See below
         updatable 'false'
     );
-
+```
 ## Spatial Enhancement
 
 We have created a patched version of PostgreSQL that includes a `postgres_fdw` with support for PostGIS functions and operators. This version will pass spatial restrictions and functions to the remote database, making efficient mapping of remote spatial tables a possibility. 
@@ -164,6 +164,7 @@ CREATE FOREIGN TABLE oratab (
         schema 'MYREMOTEUSER', 
         table 'ORATAB'
      );
+```
 
 ## Surprises
 
