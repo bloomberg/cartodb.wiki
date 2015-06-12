@@ -1,28 +1,22 @@
-# CartoDB onpremise FDW guide
+# CartoDB On-Premise FDW Guide
 
-in this guide data from an external database is going to be rendered using maps api. SQLlite is used to simplify setup but any database (or datasource) is supported if a FDW for postgres is available
+This guide shows how data from an external database can be rendered using the Maps API. SQLite is used in the example to simplify setup, but any database (or datasource) that is supported by an FDW for PostgreSQL could be used instead.
 
-## before start
+## Before Starting
 
-In order to access postgres you need to login in the internal cartodb container
-
-First login in the VM
-
+In order to access the on-premise PostgreSQL you need to login in the internal CartoDB container. First login in the VM:
 ```
 ssh ubuntu@onpremise_ip
 # pass: ubuntu
 ```
-
-after that login in the container:
-
+Then, login in the container:
 ```
 cartodb-ctl -c
 ```
 
-## setup external database
+## Setup the remote database
 
-In a real case this database is already set, for this example a new database is created:
-
+In a production situation, the remote database would already be running on a server somewhere in the customer's network. For this example, we will create a new SQLite database.
 ```
 # sqlite3 /tmp/test.db
 SQLite version 3.8.5 2014-08-15 22:37:57
@@ -33,72 +27,152 @@ sqlite> insert into test values (10);
 sqlite> insert into test values (10);
 ```
 
-## FDW setup in CartoDB
+## Setup FDW in CartoDB
 
-Login into the database with postgres with the user your are using in cartodb. In order to know the database name you can do:
-
+First you need to figure out what internal CartoDB database name has been assigned to your CartoDB user name. In order to know the database name you can do:
 ```
-#psql -U postgres cartodb_production -c "select database_name from users where username = 'YOURUSERNAME'";
+# psql \
+    -U postgres \
+    -d cartodb_production \
+    -c "select database_name from users where username = 'YOURUSERNAME'";
+
                       database_name
 ----------------------------------------------------------
  cartodb_dev_user_b7861beb-21d4-46bc-ae00-5f09f77701a6_db
 ```
-
-connect to the database
-
+Then connect to the database:
 ```
-psql -U postgres cartodb_dev_user_b7861beb-21d4-46bc-ae00-5f09f77701a6_db
+# psql -U postgres cartodb_dev_user_b7861beb-21d4-46bc-ae00-5f09f77701a6_db
 ```
+Now add FDW extension (this changes if you are not using sqlite) and create the FDW table. Each FDW documents the way the external table can be created
 
-add FDW extension (this changes if you are not using sqlite) and create the FDW table. Each FDW documents the way the external table can be created
+```sql
+CREATE EXTENSION sqlite_fdw;
 
-```
-cartodb_dev_user_b7861beb-21d4-46bc-ae00-5f09f77701a6_db=# CREATE EXTENSION sqlite_fdw;
-CREATE EXTENSION
-
-cartodb_dev_user_b7861beb-21d4-46bc-ae00-5f09f77701a6_db=# 
 CREATE SERVER sqlite_server
-FOREIGN DATA WRAPPER sqlite_fdw
-OPTIONS (database '/tmp/test.db');
-CREATE SERVER
+    FOREIGN DATA WRAPPER sqlite_fdw
+    OPTIONS (database '/tmp/test.db');
 
-cartodb_dev_user_b7861beb-21d4-46bc-ae00-5f09f77701a6_db=#
-CREATE FOREIGN TABLE local_table(a int)
-SERVER sqlite_server
-OPTIONS (table 'test');
-CREATE FOREIGN TABLE
+CREATE FOREIGN TABLE local_table
+    (a int)
+    SERVER sqlite_server
+    OPTIONS (table 'test');
 ```
-
-test it works:
-
+Then test that it works:
+```sql
+SELECT * FROM local_table;
 ```
-cartodb_dev_user_b7861beb-21d4-46bc-ae00-5f09f77701a6_db=# select * from local_table;
- a
-----
- 10
- 10
- 10
-(3 rows)
+In order to provide public access to an FDW table, you need to ensure that the ``publicuser`` has been granted the ``SELECT`` privilege to the foreign tables:
+```sql
+GRANT SELECT ON local_table TO publicuser;
+GRANT ALL ON local_table TO development_cartodb_user_b7861beb-21d4-46bc-ae00-5f09f77701a6;
 ```
+Now you can use that table in any CartoDB Map by including it in a SQL query.
 
-CartoDB needs the database owner has all the permissions for ``publicuser`` select ones
+## Potential Problems
 
+The main problem you will find is that after you update your data in your remote database the tiles are not updated. This is because the CartoDB cache system uses table names and a special trigger to know when a table is updated to invalidate caches but in case of remote tables this is not possible. We can work around this in two ways:
+
+- Manually invoke cache invalidation, using ``CDB_TableMetadataTouch('local_table')`` every time we need to invalidate cache for that table.
+- Avoid the cache altogether, by adding a function that hides the tables you are using. When CartoDB does not know what tables are being used, cache headers are not set so the maps API always hits the database.
+
+See also, https://github.com/CartoDB/Windshaft-cartodb/pull/297
+
+# PostgreSQL FDW
+
+The `postgres_fdw` extension in included with the PostgreSQL source code. Enter the `contrib` directory, `make` and `make install` and it is ready to go. Note the use of options to control what remote table the foreign table is mapped to, what columns are mapped to, and whether a foreign table is writeable or not.
+```sql
+CREATE EXTENSION postgres_fdw;
+
+CREATE SERVER film_server 
+    FOREIGN DATA WRAPPER postgres_fdw 
+    OPTIONS (
+        host 'localhost', 
+        dbname 'foodb', 
+        port '5432',
+        use_remote_estimate 'false',
+        updatable 'true'
+);
+
+CREATE USER MAPPING 
+    FOR bob 
+    SERVER film_server 
+    OPTIONS (
+        user 'bob', 
+        password 'secret'
+);
+
+CREATE FOREIGN TABLE films (
+    code        char(5) NOT NULL,
+    title       varchar(40) OPTIONS ( column_name 'title_en' ) NOT NULL,
+    did         integer NOT NULL,
+    date_prod   date,
+    kind        varchar(10),
+    len         interval hour to minute
+    )
+    SERVER film_server
+    OPTIONS (
+        table_name 'films_en',
+        schema_name 'webapps',
+        use_postgis 'true', -- See below
+        updatable 'false'
+    );
+
+## Spatial Enhancement
+
+We have created a patched version of PostgreSQL that includes a `postgres_fdw` with support for PostGIS functions and operators. This version will pass spatial restrictions and functions to the remote database, making efficient mapping of remote spatial tables a possibility. 
+
+* https://github.com/pramsey/postgres/tree/9.3-postgres-fdw-postgis
+* https://github.com/pramsey/postgres/tree/9.4-postgres-fdw-postgis
+
+Retrieve and build the appropriate branch for the version of PostgreSQL you want. Everything is exactly the same except there is an additional table option.
+
+* `use_postgis`: When enabled on a foreign table will pass down any PostGIS operators or functions it receives for execution on the remote server. Naturally the remote server must have PostGIS enabled or this won't work at all.
+
+# Oracle FDW
+
+* http://laurenz.github.io/oracle_fdw/
+* https://github.com/laurenz/oracle_fdw
+
+Usage example:
+```sql
+CREATE EXTENSION oracle_fdw;
+
+CREATE SERVER oradb 
+    FOREIGN DATA WRAPPER oracle_fdw
+    OPTIONS (
+        dbserver '//dbserver.mydomain.com/ORADB'
+    );
+
+GRANT USAGE ON FOREIGN SERVER oradb TO development_cartodb_user_b7861beb-21d4-46bc-ae00-5f09f77701a6;
+
+-- Then you can connect to PostgreSQL as 
+-- "development_cartodb_user_b7861beb-21d4-46bc-ae00-5f09f77701a6":
+
+CREATE USER MAPPING FOR development_cartodb_user_b7861beb-21d4-46bc-ae00-5f09f77701a6 
+    SERVER oradb
+    OPTIONS (user 'myremoteuser', password 'mypwd');
+
+CREATE FOREIGN TABLE oratab (
+          id        integer OPTIONS (key 'true')  NOT NULL, -- "key" option flags primary key
+          text      character varying(30),
+          start_time    timestamp,
+          floating  double precision  NOT NULL
+       ) 
+    SERVER oradb 
+    OPTIONS (
+        schema 'MYREMOTEUSER', 
+        table 'ORATAB'
+     );
+
+## Surprises
+
+* Oracle has two time types: `timestamp` and `date`. Timestamps are accurate to fractions of second; dates are accurate to seconds. This is **different** from PostgreSQL, which uses timestamps that are very accurate and dates that are just calendar dates, to the nearest day.  If you have a `date` column in Oracle with an index on it, and you attempt to access it via the FDW, the index will not come into play, but the Oracle FDW maps **all** PostgreSQL time types into timestamps, not dates. To get dates through the FDW, you have to avoid the FDW type mapper, by using the `to_date()` function.
+
+```sql
+-- Don't use this
+SELECT * FROM oratab WHERE timestamp < '2015-05-05 01:02:32';
+-- Use this instead
+SELECT * FROM oratab WHERE timestamp < to_date('2015-05-05 01:02:32', 'YYYY-MM-DD HH24:MI:SS');
 ```
--- only execute this next one if you want to give public access
-cartodb_dev_user_b7861beb-21d4-46bc-ae00-5f09f77701a6_db=# grant select on local_table to publicuser;
-GRANT
-cartodb_dev_user_b7861beb-21d4-46bc-ae00-5f09f77701a6_db=# grant all on local_table to "development_cartodb_user_b7861beb-21d4-46bc-ae00-5f09f77701a6";
-GRANT
-```
-
-Now you can use that table in any CartoDB Map including it in a sql query.
-
-## problems
-
-The main problem you will find is that after you update your data in your remote database the tiles are not updated. This is because the CartoDB cache system. It uses table names and a special trigger to know when a table is updated to invalidate caches but in case of remote tables this is not possible. In this case caching is not possible so we have to ways:
-
-- Use CDB_TableMetadataTouch('local_table') everytime we need to invalidate cache for that table
-- Add a function that hides the tables you are using. In case CartoDB does not know what tables are being used, cache headers are not set so the maps api always hit the database.
-
-See https://github.com/CartoDB/Windshaft-cartodb/pull/297
 
