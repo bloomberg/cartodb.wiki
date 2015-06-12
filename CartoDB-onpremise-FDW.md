@@ -168,7 +168,7 @@ CREATE FOREIGN TABLE oratab (
 
 ## Surprises
 
-* Oracle has two time types: `timestamp` and `date`. Timestamps are accurate to fractions of second; dates are accurate to seconds. This is **different** from PostgreSQL, which uses timestamps that are very accurate and dates that are just calendar dates, to the nearest day.  If you have a `date` column in Oracle with an index on it, and you attempt to access it via the FDW, the index will not come into play, but the Oracle FDW maps **all** PostgreSQL time types into timestamps, not dates. To get dates through the FDW, you have to avoid the FDW type mapper, by using the `to_date()` function.
+* Oracle has two time types: `timestamp` and `date`. Timestamps are accurate to fractions of second; dates are accurate to seconds. This is **different** from PostgreSQL, which uses timestamps that are very accurate and dates that are just calendar dates, to the nearest day.  If you have a `date` column in Oracle with an index on it, and you attempt to access it via the FDW, the index will not come into play, but the Oracle FDW maps **all** PostgreSQL time types into timestamps, not dates. To get dates through the FDW, you have to avoid the FDW type mapper, by using the `to_date()` function (this works because the FDW function mapper recognizes `to_date()` as a function it can pass through to Oracle untouched).
 
 ```sql
 -- Don't use this
