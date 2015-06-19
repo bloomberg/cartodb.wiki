@@ -90,6 +90,11 @@ make
 make install
 ```
 
+Install some required libraries:
+```
+sudo apt-get install zlib1g zlib1g-dev build-essential openssl libssl-dev libmysqlclient18 libmysqlclient-dev libyaml-dev curl git-core python-software-properties
+```
+
 Then, download Ruby source code (https://www.ruby-lang.org/en/downloads/) and build it:
 ```
 cd /usr/local/src/...
