@@ -74,7 +74,8 @@ Check the [full example](https://github.com/cartodb/cartodb-python#usage-example
 
 ## File uploader CLI
 Instead of having to login to login in CartoDB and drag a file you can just import using command
-line. Kudos to 
+line. Kudos to [Calvin from App Geo](https://github.com/calvinmetcalf)
+
 https://www.npmjs.com/package/cartodb-uploader
 
 ## Improvements in postgis mapnik plugin
