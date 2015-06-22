@@ -107,9 +107,9 @@ https://github.com/CartoDB/cartodb/issues/3879
 ## MVT tests
 
 We did some tests with mapbox vector tiles rendering from Maps API. We managed to show some polygons
-with [tangran](https://mapzen.com/blog/tangram-a-mapping-library) and [mabboxgl](https://www.mapbox.com/mapbox-gl/). The development branch is [here](https://github.com/CartoDB/Windshaft/tree/mapnik-mvt)
+with [tangran](https://mapzen.com/blog/tangram-a-mapping-library) and [mabboxgl](https://www.mapbox.com/mapbox-gl/). The development branch is [here](https://github.com/CartoDB/Windshaft/tree/mapnik-mvt).
 
-here is the proof we managed to rendering some spanish administrative regions :_)
+Here is the proof we managed to rendering some spanish administrative regions :_)
 
 ![mvt rendering](https://lh3.googleusercontent.com/elLK_KmtVyRHOqjWkA9uatemPYYLB3ckjQAQQxLt4n0=w888-h1183-no)
 
