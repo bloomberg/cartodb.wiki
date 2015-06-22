@@ -6,7 +6,7 @@ enough attention. That's a pitty since some of them are really useful, I collect
 
 ## Previews for every map 
 Each map in cartodb has an associated [named map](http://docs.cartodb.com/tutorials/named_maps.html) in Maps API, that's the way cartodb.js
-renders tiles for a visualization. Maps API had support to blend http layers with data form the user
+renders tiles for a visualization. Maps API had support to blend http layers with data from the user
 database but we were not using it, we were only creating the named map with user layers (mapnik and
 torque ones).
 
@@ -80,7 +80,7 @@ https://www.npmjs.com/package/cartodb-uploader
 
 ## Improvements in postgis mapnik plugin
 
-CartoDB renders tiles using mapnik and we use extensively the postgis plugin. We are adding some
+CartoDB renders tiles using mapnik, and we use extensively the postgis plugin. We are adding some
 improvements in order to speedup the rendering using the new features we added to PostGIS 2.2.
 Basically we are improving transfer sizes removing not needed points (with snaptogrid and clip2box)
 and reducing the payload with TWKB. More about this comming, here is the [development branch](https://github.com/cartodb/mapnik/tree/2.3.x.twkb)
@@ -98,17 +98,17 @@ select * from remote_table where the_geom_webmercator && TILE_BBOX
 ```
 
 postgres will fetch the whole ``remote_table`` and will run the spatial filter in local. If the
-table has 10Mb records the problem becomes really important.
+table has 10M records the problem becomes really important.
 
-Paul has been working on a version of that FDW where postgis filters and sent between instances,
-check the [branch in github](https://github.com/pramsey/postgres/tree/9.4-postgres-fdw-postgis)
+Paul has been working on a version of that FDW where postgis filters are sent between instances,
+check the [branch on github](https://github.com/pramsey/postgres/tree/9.4-postgres-fdw-postgis)
 FDW postgres
 
 
 ## MVT tests
 
 We did some tests with mapbox vector tiles rendering from Maps API. We managed to show some polygons
-with [tangran](https://mapzen.com/blog/tangram-a-mapping-library) and [mabboxgl](https://www.mapbox.com/mapbox-gl/). The development branch is [here](https://github.com/CartoDB/Windshaft/tree/mapnik-mvt).
+with [Tangram](https://mapzen.com/blog/tangram-a-mapping-library) and [mapbox-gl](https://www.mapbox.com/mapbox-gl/). The development branch is [here](https://github.com/CartoDB/Windshaft/tree/mapnik-mvt).
 
 Here is the proof we managed to rendering some spanish administrative regions :_)
 
