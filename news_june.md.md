@@ -1,7 +1,7 @@
 
 # CartoDB June
 
-CartoDB core team does a lot of things (sometimes too many at the same time) and most of them don't get
+CartoDB core team (and people outside CartoDB) does a lot of things (sometimes too many at the same time) and most of them don't get
 enough attention. That's a pitty since some of them are really useful, I collected some of the most important/interesting for you.
 
 ## Previews for every map 
