@@ -103,7 +103,7 @@ table has 10Mb records the problem becomes really important.
 Paul has been working on a version of that FDW where postgis filters and sent between instances,
 check the [branch in github](https://github.com/pramsey/postgres/tree/9.4-postgres-fdw-postgis)
 FDW postgres
-https://github.com/CartoDB/cartodb/issues/3879
+
 
 ## MVT tests
 
