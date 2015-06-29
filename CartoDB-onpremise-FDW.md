@@ -177,7 +177,9 @@ SELECT * FROM oratab WHERE timestamp < '2015-05-05 01:02:32';
 SELECT * FROM oratab WHERE timestamp < to_date('2015-05-05 01:02:32', 'YYYY-MM-DD HH24:MI:SS');
 ```
 
-* Oracle spatial data type (`SDO_GEOMETRY`) is supported, but the `geometry_columns` metadata view will catalog foreign tables as `SRID=0` no matter they are correctly set up at Oracle using their own SRID cataloging numbers or using EPSG table.
+## Spatial support
+
+Oracle spatial data type (`SDO_GEOMETRY`) is supported, but the `geometry_columns` metadata view will catalog foreign tables as `SRID=0` no matter they are correctly set up at Oracle using their own SRID cataloging numbers or using EPSG table.
 
 So querying the Oracle metadata table gives the correct information:
 
@@ -203,4 +205,29 @@ has_table_privilege(c.oid, 'SELECT'::text) and c.relname like 'orapoints';
 --------------+------
  orapoints    |    0
 (1 row)
+```
+
+Although the format is supported, functions are not mapped to oracle so Postgres will end up doing a full select over the table in order to apply any function on the geometry column. So if for example we have a world borders table and we want to count the countries that intersect a bounding box we will have something like this:
+
+```
+database=# explain select name from world where geom && ST_MakeEnvelop(20,20,40,40,4326);
+
+QUERY PLAN 
+---------------------------------------------------------------------------------------------------------
+ Foreign Scan on world  (cost=10000.00..10000.00 rows=1000 width=178)
+   Filter: (geom && '0103000020E610000001000000050000000000000000003440000000000000344000000000000034400000000000004440000000000000444000000000000044400000000000004440000000000000344000000000000034400000000000003440'::geometry)
+   Oracle query: SELECT /*9f30fa765ded1ad160dcd1b55f9e6032*/ "NAME", "GEOM" FROM "CDBTEST"."WORLD_BORDERS"
+(3 rows)
+```
+
+on the other hand if we do the filter by a numeric column then the filter is well passed to Oracle:
+
+```
+database=# explain select name from world where pop2005 < 1e7;
+
+QUERY PLAN                                                                 
+---------------------------------------------------------------------------------------------------------
+ Foreign Scan on world  (cost=10000.00..10000.00 rows=1000 width=178)
+   Oracle query: SELECT /*c1f09bfc9f6402f6f945d6b9e8da1ff3*/ "NAME", "POP2005" FROM "CDBTEST"."WORLD_BORDERS" WHERE ("POP2005" < 10000000)
+(2 rows)
 ```
