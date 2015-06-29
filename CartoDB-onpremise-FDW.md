@@ -177,3 +177,30 @@ SELECT * FROM oratab WHERE timestamp < '2015-05-05 01:02:32';
 SELECT * FROM oratab WHERE timestamp < to_date('2015-05-05 01:02:32', 'YYYY-MM-DD HH24:MI:SS');
 ```
 
+* Oracle spatial data type (`SDO_GEOMETRY`) is supported, but the `geometry_columns` metadata view will catalog foreign tables as `SRID=0` no matter they are correctly set up at Oracle using their own SRID cataloging numbers or using EPSG table.
+
+So querying the Oracle metadata table gives the correct information:
+
+```
+SQL> select table_name, srid from user_sdo_geom_metadata where table_name like 'POINTS';
+
+TABLE_NAME			       SRID
+-------------------------------- ----------
+POINTS				       4326
+```
+
+But querying the catalog in the same way `geometry_column` view is configured gives a 0 value:
+
+```
+testoracle=# SELECT c.relname::character varying(256) AS f_table_name,
+    postgis_typmod_srid(a.atttypmod) as srid  
+FROM pg_class c,  pg_attribute a, pg_type t, pg_namespace n
+WHERE t.typname = 'geometry'::name AND a.attisdropped = false AND a.atttypid = t.oid AND a.attrelid = c.oid AND c.relnamespace = n.oid AND (c.relkind = 'r'::"char" OR c.relkind = 'v'::"char" 
+OR c.relkind = 'm'::"char" OR c.relkind = 'f'::"char") AND NOT pg_is_other_temp_schema(c.relnamespace) 
+AND NOT (n.nspname = 'public'::name AND c.relname = 'raster_columns'::name) AND 
+has_table_privilege(c.oid, 'SELECT'::text) and c.relname like 'orapoints';
+ f_table_name | srid 
+--------------+------
+ orapoints    |    0
+(1 row)
+```
