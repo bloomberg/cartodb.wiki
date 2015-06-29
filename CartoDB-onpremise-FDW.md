@@ -177,6 +177,9 @@ SELECT * FROM oratab WHERE timestamp < '2015-05-05 01:02:32';
 SELECT * FROM oratab WHERE timestamp < to_date('2015-05-05 01:02:32', 'YYYY-MM-DD HH24:MI:SS');
 ```
 
+* Because the Oracle Instant Client comes with its own LDAP implementation, it will clash with OpenLDAP library if Postgres is configured to use LDAP. Check the `LDAP Libraries` section of the [README](https://github.com/laurenz/oracle_fdw) file.
+
+
 ## Spatial support
 
 Oracle spatial data type (`SDO_GEOMETRY`) is supported, but the `geometry_columns` metadata view will catalog foreign tables as `SRID=0` no matter they are correctly set up at Oracle using their own SRID cataloging numbers or using EPSG table.
