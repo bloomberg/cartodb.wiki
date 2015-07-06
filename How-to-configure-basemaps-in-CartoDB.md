@@ -46,3 +46,19 @@ basemaps:
         attribution: 'Map tiles by <a href="http://stamen.com">Stamen Design</a>, under <a href="http://creativecommons.org/licenses/by/3.0">CC BY 3.0</a>. Data by <a href="http://openstreetmap.org">OpenStreetMap</a>, under <a href="http://www.openstreetmap.org/copyright">ODbL</a>.' 
       
 ```
+
+Basemaps can be configured to have add a layer with labels on top of other layers. To do so, you need to add the `labels` as follows:
+
+```
+positron_rainbow:
+  default: true
+  url: 'http://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png' 
+  subdomains: 'abcd' 
+  minZoom: '0' 
+  maxZoom: '18' 
+  name: 'Positron' 
+  className: 'positron_rainbow' 
+  attribution: '© <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors © <a href= "http://cartodb.com/attributions#basemaps">CartoDB</a>' 
+  labels:
+    url: 'http://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}.png'  
+```
