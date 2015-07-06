@@ -47,6 +47,8 @@ basemaps:
       
 ```
 
+## Basemaps with a layer of labels
+
 Basemaps can optionally add a layer with labels on top of other layers. To do so, you should add the `labels` key to the basemap config, as follows:
 
 ```
