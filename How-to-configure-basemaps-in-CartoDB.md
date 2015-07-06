@@ -47,7 +47,7 @@ basemaps:
       
 ```
 
-Basemaps can be configured to have add a layer with labels on top of other layers. To do so, you need to add the `labels` as follows:
+Basemaps can optionally add a layer with labels on top of other layers. To do so, you should add the `labels` key to the basemap config, as follows:
 
 ```
 positron_rainbow:
