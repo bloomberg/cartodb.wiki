@@ -3,7 +3,7 @@
 - Have a central point to set up common stuff, such as default timeouts and exception handling.
 
 # Design
-Most http requests are done through Typhoeus. The class `Carto::HttpClient` wraps over the creation of `Typhoeus::Request` objects so that no big changes are required to make existing code work.
+Most http requests are done through [Typhoeus](https://github.com/typhoeus/typhoeus). The class `Carto::HttpClient` wraps over the creation of `Typhoeus::Request` objects so that no big changes are required to make existing code work.
 
 The `tag` is a string used to identify and group by the source of the requests. E.g: `search_api`, `geocoder`, etc.
 
