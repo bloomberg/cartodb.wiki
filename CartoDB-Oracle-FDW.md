@@ -1,5 +1,3 @@
-# Oracle FDW
-
 ## About this document
 
 The objective of this document is to give a high level view of the status of the Oracle connector for CartoDB as well as the technical details on how to install it and set it up have a working environment of Oracle tables exposed as tables that can be read by CartoDB.
