@@ -1,4 +1,4 @@
-Welcome to the cartodb wiki!
+Welcome to the CartoDB wiki!
 
 ===
 
