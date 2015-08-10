@@ -42,7 +42,7 @@ Before trying to connect using the extension, is advisable to try to connect to 
 sqlplus 'user/pass@(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(Host=hostname.network)(Port=1521))(CONNECT_DATA=(SID=remote_SID)))'
 ```
 
-There are other ways to connect to an Oracle host, one is using [easy connect](http://docs.oracle.com/cd/E11882_01/network.112/e10836/naming.htm#NETAG255) and the other is using a `tsnames.ora` definition file.
+There are other ways to connect to an Oracle host, one is using [easy connect](https://docs.oracle.com/cd/E11882_01/network.112/e41945/naming.htm#NETAG255) and the other is using a `tsnames.ora` definition file.
 
 ## Usage
 Usage example:
@@ -177,4 +177,3 @@ Workarounds to this can be implemented depending on the specifics of every proje
 - adding a changing parameter on requests to bypass the cache
 - creating a *crontab* that fires a fake update on the Postgres table with the desired periodicity
 - replicating the tracking changes metadata table on the Oracle side and check it frequently to fire the fake updates only on those tables that have changes.
-
