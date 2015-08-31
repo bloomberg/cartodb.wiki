@@ -61,10 +61,11 @@ dch -i
 5. Re-generate the `.tar.gz` with the upstream code:
 ```
 cd ..
-git rm ogr2ogr2_2.0.0+svn.*.orig.tar.gz
+git rm ogr2ogr2_*+svn.*.orig.tar.gz
 SVN_REV=$(git show -s --format=%B upstream | grep git-svn-id | sed -r 's/.*trunk@([0-9]+).*/\1/')
+VERSION=2.1.0
 # make sure the source dir is clean before generating the .tar.gz
-tar -h --exclude='./ogr2ogr2/debian' -czf ogr2ogr2_2.0.0+svn.${SVN_REV}.orig.tar.gz ogr2ogr2/
+tar -h --exclude='./ogr2ogr2/debian' -czf ogr2ogr2_${VERSION}+svn.${SVN_REV}.orig.tar.gz ogr2ogr2/
 ```
 
 ## Generate and upload the source package
@@ -85,21 +86,21 @@ debuild -S -sa -k<GPGKEY>
 To upload to launchpad and get it built there:
 ```
 cd ..
-dput ppa:cartodb/gis-testing ogr2ogr2_2.0.0+svn.28306-precise1ubuntu1_source.changes
+dput ppa:cartodb/gis-testing ogr2ogr2_${VERSION}+svn.28306-precise1ubuntu1_source.changes
 ```
 
 ## Commit and push the changes
 ```
 git add gdal/debian/changelog
-git add ogr2ogr2_2.0.0+svn.${SVN_REV}.orig.tar.gz
+git add ogr2ogr2_${VERSION}+svn.${SVN_REV}.orig.tar.gz
 git commit -m "New version of ogr2ogr2 based on svn repo @${SVN_REV}"
 git push cartodb ogr2ogr2 upstream
 ```
 
 ## Tag the new version
 ```
-git tag -a ogr2ogr2_2.0.0+svn.${SVN_REV}-precise1ubuntu1 -m "Sources for ogr2ogr2-static-bin_2.0.0+svn.${SVN_REV}-precise1ubuntu1_amd64.deb"
-git push cartodb ogr2ogr2_2.0.0+svn.${SVN_REV}-precise1ubuntu1
+git tag -a ogr2ogr2_${VERSION}+svn.${SVN_REV}-precise1 -m "Sources for ogr2ogr2-static-bin_${VERSION}+svn.${SVN_REV}-precise1_amd64.deb"
+git push --tags cartodb ogr2ogr2_${VERSION}+svn.${SVN_REV}-precise1
 ```
 
 # Debian packaging crash course
