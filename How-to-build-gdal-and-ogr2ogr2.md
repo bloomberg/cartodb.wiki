@@ -76,6 +76,10 @@ To build the binary package:
 cd ogr2ogr2
 debuild -us -uc
 ```
+or to build in parallel:
+```
+DEB_BUILD_OPTIONS="parallel=4" debuild -us -uc
+```
 
 To build the source package (you need a gpg key to sign it. See [launchpad docs](https://help.launchpad.net/YourAccount/ImportingYourPGPKey) for more info):
 ```
