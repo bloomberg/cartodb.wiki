@@ -1,14 +1,14 @@
 ### SAML integration for Single Sign-On (SSO)
 This is helpful for the on-site premises instance but can be extended to any other instance (e.g.: services running in different private clouds.)
 
-### Use Case 1: SAML authentication 
+### Usecase 1: SAML authentication 
 1. User is currently logged into a company system (who is already authenticated)
 2. The existing system launches a browser and posts a SAML response to cartodb instance 
 3. This new POST request is handled by the new route.
    # Cartodb parses the SAML response via ruby-saml gem, which does the singnature check and validates the user
    # A new model SamlUser maps this user to an existing user in the cartodb system
 
-### Use Case 2: Creating users
+### Usecase 2: Creating users
 1. Create an organization with it's owner user
 2. Login as org admin user, go to the existing 'create new user' via 'You organization'. 
 3. Org owner tries to create a new user with all the existing fields, with 1 more field called 'external user id' as it will be POSTed by the SAML response in the above mentioned Saml authetication usecase.
@@ -30,7 +30,4 @@ A new section for the SAML configuration will be added to the app_config.
 
 1. URL to get the saml config details
 2. Session timeout limit : 8 hrs (default)
-2. This section can also list any other URLs to get the details for getting user details from the organizations internal DB or services, currently we are entering the details manually at the admin page.
-
-
-
+2. This section can also list any other get web API/URLs, to get user details from the organizations internal services, currently we are entering the details manually at the admin page.
