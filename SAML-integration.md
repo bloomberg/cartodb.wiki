@@ -1,7 +1,7 @@
 ## SAML integration for Single Sign-On (SSO)
 SAML is a data format to exchange authentication and authorization data between parties. This is helpful for the on-site premises instance but can be extended to any other instance (e.g.: services running in different private clouds.)
 
-### Usecase : SAML authentication
+### Use Case 1: SAML authentication (simplified Web [profile](https://en.wikipedia.org/wiki/Security_Assertion_Markup_Language#The_SAML_Use_Case))
 
 1. User is currently logged into a company system (who is already authenticated)
 2. The existing system launches a browser and posts a SAML response to cartodb instance 
@@ -9,9 +9,9 @@ SAML is a data format to exchange authentication and authorization data between 
    # Cartodb parses the SAML response via ruby-saml gem, which does the singnature check and validates the user
    # A new model SamlUser maps this user to an existing user in the cartodb system
 
-### Usercase : Creating users
+### Use Case 2: Creating users
 1. Create an organization with it's owner user
-2. Login as org owern user, go to the existing 'create new user' via 'You organization'. 
+2. Login as org admin user, go to the existing 'create new user' via 'You organization'. 
 3. Org owner tries to create a new user with all the existing fields, with 1 more field called 'external user id' as it will be POSTed by the SAML response in the above mentioned Saml authetication usecase.
 
 
