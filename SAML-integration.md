@@ -1,14 +1,7 @@
 ### SAML integration for Single Sign-On (SSO)
-[SAML](https://en.wikipedia.org/wiki/Security_Assertion_Markup_Language) is a standard to establish trust relationship between service providers. I.e.:
-
-1. A data format to exchange authentication and authorization - referred as SAML protocol;
-2. How these messages are exchanged in a given transport, e.g.: http or soap - referred as SAML bindings;
-3. Specify how data and services providers address a given use case - referred as SAML profiles.
-
 This is helpful for the on-site premises instance but can be extended to any other instance (e.g.: services running in different private clouds.)
 
-### Use Case 1: SAML authentication (simplified version of Web [profile](https://en.wikipedia.org/wiki/Security_Assertion_Markup_Language#The_SAML_Use_Case))
-
+### Use Case 1: SAML authentication 
 1. User is currently logged into a company system (who is already authenticated)
 2. The existing system launches a browser and posts a SAML response to cartodb instance 
 3. This new POST request is handled by the new route.
@@ -36,6 +29,8 @@ A new controller will handle the saml response along with a new warden strategy 
 A new section for the SAML configuration will be added to the app_config.
 
 1. URL to get the saml config details
+2. Session timeout limit : 8 hrs (default)
 2. This section can also list any other URLs to get the details for getting user details from the organizations internal DB or services, currently we are entering the details manually at the admin page.
+
 
 
