@@ -1,5 +1,5 @@
-## SAML integration for Single Sign On (SSO)
-SAML let's you authenticate the users from external system. This is helpful for the onsite premises instance but can be extended to any other instance.
+## SAML integration for Single Sign-On (SSO)
+SAML is a data format to exchange authentication and authorization data between parties. This is helpful for the on-site premises instance but can be extended to any other instance (e.g.: services running in different private clouds.)
 
 ### Usecase : SAML authentication
 
