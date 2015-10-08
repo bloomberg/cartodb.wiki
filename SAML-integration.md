@@ -1,7 +1,13 @@
 ## SAML integration for Single Sign-On (SSO)
-SAML is a data format to exchange authentication and authorization data between parties. This is helpful for the on-site premises instance but can be extended to any other instance (e.g.: services running in different private clouds.)
+[SAML](https://en.wikipedia.org/wiki/Security_Assertion_Markup_Language) is a standard to establish trust relationship between service providers. I.e.:
 
-### Use Case 1: SAML authentication (simplified Web [profile](https://en.wikipedia.org/wiki/Security_Assertion_Markup_Language#The_SAML_Use_Case))
+1. A data format to exchange authentication and authorization - referred as SAML protocol;
+2. How these messages are exchanged in a given transport, e.g.: http or soap - referred as SAML bindings;
+3. Specify how data and services providers address a given use case - referred as SAML profiles.
+
+This is helpful for the on-site premises instance but can be extended to any other instance (e.g.: services running in different private clouds.)
+
+### Use Case 1: SAML authentication (simplified version of Web [profile](https://en.wikipedia.org/wiki/Security_Assertion_Markup_Language#The_SAML_Use_Case))
 
 1. User is currently logged into a company system (who is already authenticated)
 2. The existing system launches a browser and posts a SAML response to cartodb instance 
