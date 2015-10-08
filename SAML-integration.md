@@ -1,4 +1,4 @@
-## SAML integration for Single Sign-On (SSO)
+### SAML integration for Single Sign-On (SSO)
 [SAML](https://en.wikipedia.org/wiki/Security_Assertion_Markup_Language) is a standard to establish trust relationship between service providers. I.e.:
 
 1. A data format to exchange authentication and authorization - referred as SAML protocol;
@@ -21,18 +21,18 @@ This is helpful for the on-site premises instance but can be extended to any oth
 3. Org owner tries to create a new user with all the existing fields, with 1 more field called 'external user id' as it will be POSTed by the SAML response in the above mentioned Saml authetication usecase.
 
 
-##Implementation details
-### Model
+###Implementation details
+#### Model
 SamlUser model will list the 'saml_user_id' and it's corresponding 'cartodb_username'. The postgres table will have all the allowed user listed there, it will be a map from the external ids to the existing cartodb usernames.
 All these users will be organization users.
 
-### Route
+#### Route
 A new route will be added for saml login
 
-### Controller
+#### Controller
 A new controller will handle the saml response along with a new warden strategy for SAML, if user is a valid user then it will impersonate it's corresponding native cartodb user
 
-### Config file
+#### Config file
 A new section for the SAML configuration will be added to the app_config.
 
 1. URL to get the saml config details
