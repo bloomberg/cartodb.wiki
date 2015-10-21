@@ -1,5 +1,5 @@
 ### SAML integration for Single Sign-On (SSO)
-This is helpful for the on-site premises instance but can be extended to any other instance (e.g.: services running in different private clouds.)
+This is helpful for the on-site premises instance but can be extended to any other instance (e.g.: services running in different private clouds.), the users can be redirected from other partner website to cartodb IDE.
 
 ### Usecase 1: SAML authentication 
 1. User is currently logged into a company system (who is already authenticated)
@@ -16,18 +16,15 @@ This is helpful for the on-site premises instance but can be extended to any oth
 
 ###Implementation details
 #### Model
-SamlUser model will list the 'saml_user_id' and it's corresponding 'cartodb_username'. The postgres table will have all the allowed user listed there, it will be a map from the external ids to the existing cartodb usernames.
-All these users will be organization users.
+* refer to the migration to see it schema modifications https://github.com/bloomberg/cartodb/blob/ab4342175fb7d2f6740da90411275ca6231a5d43/db/migrate/20151014154530_create_saml_identity_providers.rb
+* Organization - will have a new field 'saml_idp_name', it will be the foreign key.
+* SamlIdentityProvider - will have the information about the Saml Indentity Service provider.
+* SamlUser model will list the **'saml_name_id'** and it's corresponding **'cartodb_username'**. The postgres table will have all the allowed user listed there, it will be a map from the external ids to the existing cartodb usernames.
+* All these users will be organization users.
 
 #### Route
-A new route will be added for saml login
+A new route will be added for saml login, the **Saml Identity Provider Name**, which is the key in the models above will be derived from the path here.
+e.g. `u/:user_domain)/:saml_idp/acs`
 
 #### Controller
 A new controller will handle the saml response along with a new warden strategy for SAML, if user is a valid user then it will impersonate it's corresponding native cartodb user
-
-#### Config file
-A new section for the SAML configuration will be added to the app_config.
-
-1. URL to get the saml config details
-2. Session timeout limit : 8 hrs (default)
-2. This section can also list any other get web API/URLs, to get user details from the organizations internal services, currently we are entering the details manually at the admin page.
